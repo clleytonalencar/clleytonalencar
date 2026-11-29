@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orçamento com IA — Demo</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main class="inicio">
+  <h1>Orçamento de peças agrícolas com IA</h1>
+  <p class="mute">O cliente manda a foto da peça e o modelo do trator, a IA organiza tudo e busca no catálogo. O vendedor só confere e fecha a cotação.</p>
+  <p id="status" class="pequeno"></p>
+  <div class="cartoes">
+    <a class="cartao" href="cliente.html" target="_blank" style="text-decoration:none;color:inherit">
+      <h2>1. Tela do cliente</h2>
+      <p class="mute">Simula a conversa no WhatsApp: escreva o pedido, anexe a foto e envie.</p>
+    </a>
+    <a class="cartao" href="painel.html" target="_blank" style="text-decoration:none;color:inherit">
+      <h2>2. Painel do vendedor</h2>
+      <p class="mute">Fila de orçamentos prontos para conferir, ajustar e aprovar.</p>
+    </a>
+  </div>
+  <p class="pequeno mute" style="margin-top:24px">Dica para gravar o vídeo de demonstração: abra as duas telas lado a lado.</p>
+</main>
+<script type="module">
+  const s = await fetch("/api/status").then((r) => r.json());
+  document.getElementById("status").innerHTML =
+    `${s.loja} · ${s.itensCatalogo} itens no catálogo · IA: ` +
+    (s.modoSimulado ? '<span class="selo aviso">modo simulado (sem chave da API)</span>' : `<span class="selo ok">${s.modelo}</span>`);
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "orcamento-agro",
+  "version": "1.0.0",
+  "description": "Demo: orçamento de peças agrícolas com IA (foto + modelo do trator → cotação para o vendedor aprovar)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "express": "^5.3.0",
+    "zod": "^4.6.7"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  }
+}

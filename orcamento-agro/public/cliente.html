@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cliente — Demo</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="topo">
+  <strong>Simulador do cliente</strong>
+  <nav><a href="/">Início</a><a href="painel.html" target="_blank">Painel do vendedor</a></nav>
+</header>
+<div class="fone">
+  <div class="fone-topo"><strong id="nomeLoja">Revenda de Peças</strong><br><small>conta comercial · responde em minutos</small></div>
+  <div class="fone-dados">
+    <input id="cliente" placeholder="Seu nome" value="Seu Antônio" aria-label="Nome do cliente">
+    <input id="telefone" placeholder="WhatsApp (DDD+número)" inputmode="tel" aria-label="Telefone do cliente">
+  </div>
+  <div id="chat" class="chat" aria-live="polite"></div>
+  <div id="previa" class="previa-foto">
+    <img id="previaImg" alt="Foto anexada">
+    <span class="pequeno mute">Foto anexada</span>
+    <button id="tirarFoto" type="button" class="pequeno">Remover</button>
+  </div>
+  <div class="exemplos" id="exemplos"></div>
+  <form id="form" class="compor">
+    <label class="botao" title="Anexar foto" style="padding:8px 10px">📷<input id="foto" type="file" accept="image/*" hidden></label>
+    <textarea id="texto" rows="1" placeholder="Escreva o pedido (peça, modelo do trator...)"></textarea>
+    <button class="primario" type="submit" id="enviar">Enviar</button>
+  </form>
+</div>
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const chat = $("chat");
+let imagem = null; // { base64, mediaType, dataUrl }
+
+const exemplos = [
+  "Bom dia, preciso do filtro de óleo do meu MF 275",
+  "boa tarde, quebrou a navalha da plataforma 625F da colheitadeira S540, preciso de 20",
+  "tem diafragma pra bomba do pulverizador jacto advance 2000?",
+  "o rolamento do cubo da roda dianteira do john deere 6110J tá fazendo barulho",
+  "preciso de kit de embreagem pro 5078E",
+];
+for (const ex of exemplos) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.textContent = ex.length > 38 ? ex.slice(0, 36) + "…" : ex;
+  b.title = ex;
+  b.onclick = () => { $("texto").value = ex; $("texto").focus(); };
+  $("exemplos").append(b);
+}
+
+fetch("/api/status").then((r) => r.json()).then((s) => ($("nomeLoja").textContent = s.loja));
+
+const hora = () => new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+function bolha(lado, texto, img) {
+  const div = document.createElement("div");
+  div.className = `bolha ${lado}`;
+  if (img) { const i = document.createElement("img"); i.src = img; i.alt = "Foto enviada"; div.append(i); }
+  if (texto) div.append(document.createTextNode(texto));
+  const h = document.createElement("span"); h.className = "hora"; h.textContent = hora(); div.append(h);
+  chat.append(div);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+// Reduz a foto para no máximo 1568 px no lado maior (bom para a IA e leve para enviar).
+async function reduzirFoto(arquivo) {
+  const bitmap = await createImageBitmap(arquivo);
+  const escala = Math.min(1, 1568 / Math.max(bitmap.width, bitmap.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(bitmap.width * escala);
+  canvas.height = Math.round(bitmap.height * escala);
+  canvas.getContext("2d").drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+  return { dataUrl, base64: dataUrl.split(",")[1], mediaType: "image/jpeg" };
+}
+
+$("foto").onchange = async (e) => {
+  const arq = e.target.files[0];
+  if (!arq) return;
+  imagem = await reduzirFoto(arq);
+  $("previaImg").src = imagem.dataUrl;
+  $("previa").style.display = "flex";
+};
+$("tirarFoto").onclick = () => { imagem = null; $("foto").value = ""; $("previa").style.display = "none"; };
+
+async function acompanhar(id) {
+  for (;;) {
+    await new Promise((r) => setTimeout(r, 2000));
+    const s = await fetch(`/api/solicitacoes/${id}`).then((r) => r.json()).catch(() => null);
+    if (s?.status === "enviado") { bolha("in", s.mensagemFinal); return; }
+  }
+}
+
+$("form").onsubmit = async (e) => {
+  e.preventDefault();
+  const texto = $("texto").value.trim();
+  if (!texto && !imagem) return;
+  $("enviar").disabled = true;
+  bolha("out", texto, imagem?.dataUrl);
+  try {
+    const r = await fetch("/api/solicitacoes", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        cliente: $("cliente").value,
+        telefone: $("telefone").value,
+        texto,
+        imagem: imagem && { base64: imagem.base64, mediaType: imagem.mediaType },
+      }),
+    });
+    const dados = await r.json();
+    if (!r.ok) throw new Error(dados.erro || "Falha ao enviar");
+    setTimeout(() => bolha("in", "Recebemos! 👍 Já estamos separando o orçamento, um vendedor confere e te responde aqui."), 600);
+    acompanhar(dados.id);
+  } catch (err) {
+    bolha("in", `⚠️ ${err.message}`);
+  } finally {
+    $("texto").value = "";
+    $("tirarFoto").click();
+    $("enviar").disabled = false;
+  }
+};
+$("texto").addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("form").requestSubmit(); }
+});
+</script>
+</body>
+</html>

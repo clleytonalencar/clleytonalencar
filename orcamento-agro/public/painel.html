@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel do vendedor — Demo</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="topo">
+  <div><strong>Painel do vendedor</strong> <span id="ia" class="pequeno"></span></div>
+  <nav><a href="/">Início</a><a href="cliente.html" target="_blank">Simular cliente</a></nav>
+</header>
+<div class="painel">
+  <aside id="fila" class="fila" aria-label="Fila de solicitações"></aside>
+  <main id="detalhe" class="detalhe"><p class="vazio">Nenhuma solicitação selecionada. Envie um pedido pela tela do cliente.</p></main>
+</div>
+<script type="module">
+import { brl, totalItens, montarMensagem, linkWhatsApp } from "./mensagem.js";
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const ROTULO = {
+  recebido: ["Recebido", "aviso"],
+  processando: ["IA analisando…", "aviso"],
+  aguardando_aprovacao: ["Conferir", "ok"],
+  enviado: ["Enviado", ""],
+  erro: ["Erro", "erro"],
+};
+let selecionada = null; // id
+let atual = null;       // solicitação completa
+let itens = [];         // itens do orçamento em edição
+let mensagemEditada = false;
+let loja = "";
+
+const st = await fetch("/api/status").then((r) => r.json());
+loja = st.loja;
+$("ia").innerHTML = st.modoSimulado
+  ? '<span class="selo aviso">IA em modo simulado</span>'
+  : `<span class="selo ok">IA: ${esc(st.modelo)}</span>`;
+
+async function carregarFila() {
+  const lista = await fetch("/api/solicitacoes").then((r) => r.json());
+  if (!lista.length) { $("fila").innerHTML = '<p class="vazio pequeno">Fila vazia.</p>'; return; }
+  $("fila").innerHTML = lista.map((s) => {
+    const [rot, cls] = ROTULO[s.status] ?? [s.status, ""];
+    return `<div class="fila-item ${s.id === selecionada ? "ativo" : ""}" data-id="${s.id}">
+      <div class="linha1"><strong>${esc(s.cliente)}</strong><span class="selo ${cls}">${rot}</span></div>
+      <div class="texto">${s.temFoto ? "📷 " : ""}${esc(s.texto) || "(só foto)"}</div>
+      <div class="pequeno mute">${new Date(s.criadoEm).toLocaleTimeString("pt-BR")}${s.total != null ? " · " + brl(s.total) : ""}</div>
+    </div>`;
+  }).join("");
+  for (const el of $("fila").querySelectorAll(".fila-item")) el.onclick = () => abrir(el.dataset.id);
+}
+
+async function abrir(id, manterEdicao = false) {
+  selecionada = id;
+  atual = await fetch(`/api/solicitacoes/${id}`).then((r) => r.json());
+  if (!manterEdicao) {
+    itens = structuredClone(atual.itensAprovados ?? atual.orcamento?.itens ?? []);
+    mensagemEditada = Boolean(atual.mensagemFinal);
+  }
+  render();
+  carregarFila();
+}
+
+function mensagemAtual() {
+  return montarMensagem({
+    cliente: atual.cliente,
+    abertura: atual.orcamento?.abertura_mensagem,
+    itens,
+    perguntas: atual.analise?.perguntas_ao_cliente ?? [],
+    fechamento: atual.orcamento?.fechamento_mensagem,
+    loja,
+  });
+}
+
+function render() {
+  const s = atual;
+  const [rot, cls] = ROTULO[s.status] ?? [s.status, ""];
+  const a = s.analise;
+  const o = s.orcamento;
+  const cabecalho = `<h1>${esc(s.cliente)} <span class="selo ${cls}">${rot}</span></h1>
+    <p class="pequeno mute">${new Date(s.criadoEm).toLocaleString("pt-BR")}${s.telefone ? " · WhatsApp " + esc(s.telefone) : ""}${s.tempoIaMs ? ` · IA respondeu em ${(s.tempoIaMs / 1000).toFixed(1)} s` : ""}${s.aprovadoEm ? ` · aprovado ${Math.round((new Date(s.aprovadoEm) - new Date(s.criadoEm)) / 1000)} s após o pedido` : ""}</p>`;
+
+  const pedido = `<div class="bloco"><h2>Pedido do cliente</h2>
+    ${s.imagemUrl ? `<img src="${s.imagemUrl}" alt="Foto enviada pelo cliente">` : '<p class="pequeno mute">Sem foto.</p>'}
+    <p style="white-space:pre-wrap">${esc(s.texto) || '<span class="mute">(sem texto)</span>'}</p></div>`;
+
+  if (s.status === "processando" || s.status === "recebido") {
+    $("detalhe").innerHTML = cabecalho + `<div class="grade">${pedido}<div class="bloco"><h2>Análise da IA</h2><p class="mute">Lendo a foto e buscando no catálogo…</p></div></div>`;
+    return;
+  }
+  if (s.status === "erro") {
+    $("detalhe").innerHTML = cabecalho + `<div class="grade">${pedido}<div class="bloco"><h2>Erro</h2><p>${esc(s.erro)}</p><button id="repro">Tentar de novo</button></div></div>`;
+    $("repro").onclick = reprocessar;
+    return;
+  }
+
+  const analise = `<div class="bloco"><h2>Análise da IA</h2>
+    <dl class="dados">
+      <dt>Peça</dt><dd><strong>${esc(a.tipo_peca)}</strong></dd>
+      <dt>Máquina</dt><dd>${esc([a.marca_maquina, a.modelo_maquina].filter(Boolean).join(" ") || "não informado")}</dd>
+      <dt>Código lido</dt><dd>${esc(a.codigo_lido_na_peca ?? "—")}</dd>
+      <dt>Confiança</dt><dd><span class="selo ${a.confianca === "alta" ? "ok" : "aviso"}">${esc(a.confianca)}</span></dd>
+      ${a.descricao_visual ? `<dt>Na foto</dt><dd>${esc(a.descricao_visual)}</dd>` : ""}
+    </dl>
+    ${o.resumo_para_vendedor ? `<p style="margin-top:10px">${esc(o.resumo_para_vendedor)}</p>` : ""}
+    ${o.alertas?.length ? `<ul class="alertas">${o.alertas.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+  </div>`;
+
+  const linhasItens = itens.map((i, idx) => `<tr>
+      <td><strong>${esc(i.descricao)}</strong><br><span class="pequeno mute">${esc(i.sku)} · cód. ${esc(i.codigo_original)}${i.motivo ? " · " + esc(i.motivo) : ""}</span></td>
+      <td class="num"><input type="number" min="1" value="${i.quantidade}" data-qtd="${idx}" aria-label="Quantidade"></td>
+      <td class="num">${brl(i.preco)}</td>
+      <td class="num">${i.estoque <= 2 ? `<span class="selo aviso">${i.estoque}</span>` : i.estoque}</td>
+      <td class="num">${brl(i.preco * i.quantidade)}</td>
+      <td><button data-rem="${idx}" title="Remover" aria-label="Remover item">✕</button></td>
+    </tr>`).join("");
+
+  const orcamento = `<div class="bloco"><h2>Orçamento</h2>
+    <table><thead><tr><th>Item</th><th class="num">Qtd</th><th class="num">Preço</th><th class="num">Estoque</th><th class="num">Subtotal</th><th></th></tr></thead>
+    <tbody>${linhasItens || '<tr><td colspan="6" class="mute">Nenhum item. Adicione pelos candidatos ou pela busca.</td></tr>'}</tbody>
+    <tfoot><tr><td colspan="4"><strong>Total</strong></td><td class="num"><strong>${brl(totalItens(itens))}</strong></td><td></td></tr></tfoot></table>
+  </div>`;
+
+  const cand = s.candidatos ?? [];
+  const candidatos = `<div class="bloco"><h2>Itens encontrados no catálogo</h2>
+    <table><thead><tr><th>Item</th><th class="num">Preço</th><th class="num">Estoque</th><th></th></tr></thead><tbody>
+    ${cand.map((c) => `<tr><td>${esc(c.descricao)}<br><span class="pequeno mute">${esc(c.sku)} · ${esc(c.marcas)} · ${esc(c.modelos)}<br>${esc(c.motivos.join(", "))}</span></td>
+      <td class="num">${brl(c.preco)}</td><td class="num">${c.estoque}</td>
+      <td><button data-add="${esc(c.sku)}">Adicionar</button></td></tr>`).join("") || '<tr><td colspan="4" class="mute">Nada encontrado.</td></tr>'}
+    </tbody></table>
+    <form id="buscaForm" class="acoes"><input id="busca" placeholder="Buscar no catálogo (nome ou código)" style="flex:1"><button>Buscar</button></form>
+    <div id="buscaRes"></div>
+  </div>`;
+
+  const msg = `<div class="bloco"><h2>Mensagem para o cliente</h2>
+    <textarea id="mensagem" rows="12">${esc(mensagemEditada && s.mensagemFinal ? s.mensagemFinal : mensagemAtual())}</textarea>
+    <div class="acoes">
+      <button class="primario" id="aprovar">${s.status === "enviado" ? "Reenviar" : "Aprovar e enviar no WhatsApp"}</button>
+      <button id="copiar">Copiar texto</button>
+      <button id="refazer">Refazer mensagem</button>
+      <button id="repro">Rodar IA de novo</button>
+      <span id="aviso" class="pequeno mute"></span>
+    </div></div>`;
+
+  $("detalhe").innerHTML = cabecalho + `<div class="grade"><div>${pedido}${analise}</div><div>${orcamento}${msg}${candidatos}</div></div>`;
+  ligarEventos();
+}
+
+const busca = (q) => fetch(`/api/catalogo?q=${encodeURIComponent(q)}`).then((r) => r.json());
+
+function adicionar(c) {
+  const ja = itens.find((i) => i.sku === c.sku);
+  if (ja) ja.quantidade += 1;
+  else itens.push({ sku: c.sku, descricao: c.descricao, codigo_original: c.codigo_original, preco: c.preco, estoque: c.estoque, quantidade: 1, motivo: "adicionado pelo vendedor" });
+  mudouItens();
+}
+function mudouItens() {
+  const texto = $("mensagem")?.value;
+  render();
+  if (mensagemEditada && texto != null) $("mensagem").value = texto; // não sobrescreve o que o vendedor digitou
+}
+
+function ligarEventos() {
+  for (const el of document.querySelectorAll("[data-qtd]"))
+    el.onchange = () => { itens[el.dataset.qtd].quantidade = Math.max(1, Number(el.value) || 1); mudouItens(); };
+  for (const el of document.querySelectorAll("[data-rem]"))
+    el.onclick = () => { itens.splice(Number(el.dataset.rem), 1); mudouItens(); };
+  for (const el of document.querySelectorAll("[data-add]"))
+    el.onclick = () => adicionar(atual.candidatos.find((c) => c.sku === el.dataset.add));
+  $("mensagem").oninput = () => { mensagemEditada = true; };
+  $("refazer").onclick = () => { mensagemEditada = false; $("mensagem").value = mensagemAtual(); };
+  $("copiar").onclick = async () => { await navigator.clipboard.writeText($("mensagem").value); $("aviso").textContent = "Copiado."; };
+  $("repro").onclick = reprocessar;
+  $("aprovar").onclick = aprovar;
+  $("buscaForm").onsubmit = async (e) => {
+    e.preventDefault();
+    const res = await busca($("busca").value);
+    $("buscaRes").innerHTML = res.length
+      ? `<table><tbody>${res.map((c) => `<tr><td>${esc(c.descricao)} <span class="pequeno mute">${esc(c.sku)} · ${esc(c.marcas)}</span></td><td class="num">${brl(c.preco)}</td><td><button data-busca="${esc(c.sku)}">Adicionar</button></td></tr>`).join("")}</tbody></table>`
+      : '<p class="pequeno mute">Nada encontrado.</p>';
+    for (const el of $("buscaRes").querySelectorAll("[data-busca]"))
+      el.onclick = () => adicionar(res.find((c) => c.sku === el.dataset.busca));
+  };
+}
+
+async function reprocessar() {
+  await fetch(`/api/solicitacoes/${selecionada}/reprocessar`, { method: "POST" });
+  abrir(selecionada);
+}
+
+async function aprovar() {
+  const mensagem = $("mensagem").value;
+  const r = await fetch(`/api/solicitacoes/${selecionada}/aprovar`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ itens: itens.map(({ sku, quantidade, motivo }) => ({ sku, quantidade, motivo })), mensagem }),
+  });
+  const dados = await r.json();
+  if (!r.ok) { $("aviso").textContent = dados.erro; return; }
+  // Sem a API oficial do WhatsApp, a demo abre o WhatsApp com o texto pronto (wa.me).
+  if (atual.telefone) window.open(dados.waLink ?? linkWhatsApp(atual.telefone, mensagem), "_blank", "noopener");
+  await abrir(selecionada);
+  $("aviso").textContent = atual.telefone ? "Aprovado. WhatsApp aberto com a mensagem." : "Aprovado. (Sem telefone: a resposta aparece na tela do cliente.)";
+}
+
+await carregarFila();
+setInterval(async () => {
+  await carregarFila();
+  if (selecionada && atual && ["processando", "recebido"].includes(atual.status)) abrir(selecionada);
+}, 2500);
+</script>
+</body>
+</html>

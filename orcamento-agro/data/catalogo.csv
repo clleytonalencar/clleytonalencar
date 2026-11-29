@@ -1,0 +1,43 @@
+sku;descricao;categoria;marcas;modelos;codigo_original;preco;estoque;palavras_chave
+P-0001;Filtro de óleo do motor;Filtros;Massey Ferguson;MF 265, MF 275, MF 290, MF 4275, MF 4290;DEMO-MF-1001;89.90;34;filtro oleo motor lubrificante rosca
+P-0002;Filtro de combustível (elemento);Filtros;Massey Ferguson;MF 265, MF 275, MF 290, MF 4275;DEMO-MF-1002;64.50;22;filtro diesel combustivel elemento
+P-0003;Filtro de ar primário;Filtros;Massey Ferguson;MF 275, MF 290, MF 4275, MF 4290;DEMO-MF-1003;212.00;9;filtro ar primario externo elemento
+P-0004;Filtro de óleo do motor;Filtros;John Deere;5078E, 5090E, 5075E, 6110J, 6125J;DEMO-JD-2001;118.00;18;filtro oleo motor lubrificante
+P-0005;Filtro hidráulico da transmissão;Filtros;John Deere;6110J, 6125J, 6150J, 6175J;DEMO-JD-2002;389.00;6;filtro hidraulico transmissao oleo
+P-0006;Filtro de combustível primário (separador de água);Filtros;John Deere;6110J, 6125J, 6150J, S540, S550;DEMO-JD-2003;156.00;11;filtro diesel separador agua combustivel
+P-0007;Filtro de óleo do motor;Filtros;New Holland;TL75E, TL85E, TL95E, TT4030, 7630;DEMO-NH-3001;97.00;27;filtro oleo motor
+P-0008;Filtro de ar secundário;Filtros;New Holland;TL75E, TL85E, TL95E, 7630, T7.205;DEMO-NH-3002;175.00;8;filtro ar secundario interno
+P-0009;Filtro de óleo hidráulico;Filtros;Valtra;BM110, BM125i, A750, A950;DEMO-VT-4001;142.00;14;filtro hidraulico oleo
+P-0010;Disco de embreagem 11 polegadas;Embreagem;Massey Ferguson;MF 265, MF 275;DEMO-MF-1101;685.00;5;disco embreagem 11 pol platô
+P-0011;Platô de embreagem duplo 12 polegadas;Embreagem;Massey Ferguson;MF 290, MF 4290, MF 4275;DEMO-MF-1102;1890.00;3;plato embreagem dupla 12 pol
+P-0012;Rolamento de embreagem (colar);Embreagem;Massey Ferguson;MF 265, MF 275, MF 290;DEMO-MF-1103;148.00;12;rolamento colar embreagem
+P-0013;Kit embreagem (disco + platô + rolamento);Embreagem;John Deere;5078E, 5090E, 5075E;DEMO-JD-2101;3450.00;2;kit embreagem disco plato rolamento
+P-0014;Bomba d'água do motor;Arrefecimento;Massey Ferguson;MF 265, MF 275, MF 290;DEMO-MF-1201;780.00;4;bomba agua arrefecimento motor perkins
+P-0015;Bomba d'água do motor;Arrefecimento;Valtra;BM110, BM125i, A950;DEMO-VT-4201;1240.00;2;bomba agua arrefecimento motor agco power
+P-0016;Radiador completo;Arrefecimento;New Holland;TL75E, TL85E, TL95E;DEMO-NH-3201;2980.00;1;radiador colmeia arrefecimento
+P-0017;Correia do alternador / ventilador;Correias;Massey Ferguson;MF 265, MF 275, MF 290;DEMO-MF-1301;72.00;40;correia alternador ventilador v
+P-0018;Correia poly-V do motor;Correias;John Deere;6110J, 6125J, 6150J;DEMO-JD-2301;265.00;10;correia poly v motor alternador
+P-0019;Correia do cilindro batedor;Correias;John Deere;S540, S550, S660;DEMO-JD-2302;1150.00;3;correia colheitadeira cilindro batedor trilha
+P-0020;Correia variadora do molinete;Correias;New Holland;TC5090, CR5.85, CR6.80;DEMO-NH-3301;890.00;4;correia variadora molinete plataforma colheitadeira
+P-0021;Navalha (seção) da barra de corte;Colheitadeira;John Deere;Plataforma 600F, 625F, 630F;DEMO-JD-2401;14.90;600;navalha secao faca barra corte plataforma serrilhada
+P-0022;Dedo duplo da barra de corte;Colheitadeira;John Deere;Plataforma 600F, 625F, 630F;DEMO-JD-2402;38.00;220;dedo duplo barra corte plataforma guarda
+P-0023;Navalha (seção) da barra de corte;Colheitadeira;New Holland;TC5090, CR5.85, CR6.80;DEMO-NH-3401;16.50;450;navalha secao faca barra corte plataforma
+P-0024;Rolamento da peneira superior;Colheitadeira;Case IH;Axial-Flow 2566, 7230, 8250;DEMO-CS-5401;310.00;7;rolamento peneira caixa limpeza
+P-0025;Elo da corrente do elevador de grãos;Colheitadeira;John Deere;S540, S550, S660;DEMO-JD-2403;46.00;80;corrente elevador graos elo taliscas
+P-0026;Talisca (paleta) do elevador de grãos;Colheitadeira;John Deere;S540, S550, S660;DEMO-JD-2404;29.00;150;talisca paleta borracha elevador graos
+P-0027;Mangueira hidráulica 1/2 pol. 2 tramas (metro);Hidráulica;Universal;Todos;DEMO-UNI-6001;58.00;300;mangueira hidraulica 1/2 duas tramas alta pressao
+P-0028;Engate rápido hidráulico 1/2 pol. (macho);Hidráulica;Universal;Todos;DEMO-UNI-6002;96.00;45;engate rapido hidraulico macho iso
+P-0029;Cilindro hidráulico de direção;Hidráulica;Massey Ferguson;MF 275, MF 290, MF 4275;DEMO-MF-1601;1650.00;2;cilindro direcao hidraulico pistao
+P-0030;Kit reparo do cilindro de levante;Hidráulica;Massey Ferguson;MF 265, MF 275, MF 290;DEMO-MF-1602;245.00;9;kit reparo vedacao retentor cilindro levante hidraulico
+P-0031;Bomba hidráulica de engrenagem;Hidráulica;New Holland;TL75E, TL85E, TL95E;DEMO-NH-3601;2350.00;2;bomba hidraulica engrenagem
+P-0032;Bico pulverizador leque 110-02 (cerâmica);Pulverização;Universal;Pulverizadores de barra;DEMO-UNI-7001;24.00;500;bico pulverizador leque ponta ceramica 110 02
+P-0033;Diafragma da bomba do pulverizador;Pulverização;Jacto;Advance 2000, Condor 800, Columbia;DEMO-JC-7101;189.00;16;diafragma membrana bomba pulverizador
+P-0034;Manômetro glicerinado 0-300 psi;Pulverização;Universal;Pulverizadores;DEMO-UNI-7002;82.00;25;manometro pressao glicerina
+P-0035;Lâmpada farol de trabalho LED 48W;Elétrica;Universal;Todos;DEMO-UNI-8001;139.00;60;farol led trabalho lampada iluminacao
+P-0036;Motor de partida 12V;Elétrica;Massey Ferguson;MF 265, MF 275, MF 290;DEMO-MF-1801;1490.00;3;motor partida arranque 12v
+P-0037;Alternador 12V 65A;Elétrica;John Deere;5078E, 5090E, 6110J;DEMO-JD-2801;1320.00;2;alternador carga bateria 12v
+P-0038;Pino do braço do levante (3º ponto);Levante;Universal;Categoria II;DEMO-UNI-9001;44.00;70;pino engate terceiro ponto braco levante
+P-0039;Disco de grade 24 pol. recortado;Implementos;Universal;Grades aradoras;DEMO-UNI-9101;265.00;40;disco grade recortado 24 pol aradora
+P-0040;Rolamento de mancal da grade;Implementos;Universal;Grades aradoras e niveladoras;DEMO-UNI-9102;128.00;55;rolamento mancal grade
+P-0041;Retentor da roda dianteira;Rodado;Massey Ferguson;MF 265, MF 275, MF 290;DEMO-MF-1901;38.00;35;retentor roda dianteira cubo
+P-0042;Rolamento do cubo da roda dianteira;Rodado;John Deere;5078E, 5090E, 6110J;DEMO-JD-2901;212.00;8;rolamento cubo roda dianteira
