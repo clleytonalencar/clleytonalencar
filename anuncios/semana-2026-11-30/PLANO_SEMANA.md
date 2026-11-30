@@ -1,6 +1,10 @@
 # Semana 30/11 a 06/12 — Instagram Ótica Beira Rio + @cuidandodasuavisao.ibot
 
-Padrão visual da Ótica em todas as artes. Peças de **consulta** (C9, P3, P4) levam a logo do **consultório Cuidando da Sua Visão**; peças da ótica (C10) levam a logo da Ótica. Horários de Ibotirama (BA). Tudo nos dois perfis.
+Padrão visual da Ótica em todas as artes. Peças de **consulta** (C9, P3, P4) levam a logo do **consultório Cuidando da Sua Visão**; peças da ótica (C10) levam a logo da Ótica. Horários de Ibotirama (BA).
+
+**Perfis separados (regra de 30/11):** consulta e dicas de oftalmologista só no **@cuidandodasuavisao.ibot**; óculos, lentes e loja só na **Ótica Beira Rio**. Nenhum post vai para os dois.
+- Consultório: C9 (ter 01/12), P3 (qua 02/12), P4 (sáb 05/12) e os stories da consulta 12/12.
+- Ótica: C10 óculos de sol (qui 03/12).
 
 **Foco da semana:** consulta com oftalmologista no **SÁBADO 12/12** (anúncios pagos começam em 05/12) + verão/óculos de sol.
 
