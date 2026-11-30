@@ -10,9 +10,9 @@ Fotos: o agy não está instalado nesta máquina, então usei as fotos de dezemb
 
 | Dia | 07h30 | 12h00 — Reels (equipe grava) | 19h30 — Prova social (equipe fotografa) |
 |---|---|---|---|
-| Seg 30/11 | **C9 — 5 sinais de que é hora do exame** (7 slides) | R15 Apertando os olhos | Equipe do consultório se apresenta |
-| Ter 01/12 | **P3 — Consulta com oftalmo 12/12** (`carrossel_p3_slide01.jpg`) | R16 Como é a consulta (bastidores) | Cliente com óculos novo (com autorização) |
-| Qua 02/12 | — | R17 Teste da lente polarizada | Vitrine de óculos de sol |
+| Seg 30/11 | — | R15 Apertando os olhos | Equipe do consultório se apresenta |
+| Ter 01/12 | **C9 — 5 sinais de que é hora do exame** (7 slides) | R16 Como é a consulta (bastidores) | Cliente com óculos novo (com autorização) |
+| Qua 02/12 | **P3 — Consulta com oftalmo 12/12** (`carrossel_p3_slide01.jpg`) | R17 Teste da lente polarizada | Vitrine de óculos de sol |
 | Qui 03/12 | **C10 — Óculos de sol: 5 cuidados** (7 slides) | R18 Limpeza certa x errada | Depoimento de cliente |
 | Sex 04/12 | — | R19 Criança de óculos de sol | Movimento da loja |
 | Sáb 05/12 | **P4 — Próximo sábado 12/12** (`carrossel_p4_slide01.jpg`) | R20 Falta 1 semana: 12/12 | Movimento de sábado |
@@ -20,9 +20,9 @@ Fotos: o agy não está instalado nesta máquina, então usei as fotos de dezemb
 
 ## Legendas
 
-**C9 (seg):** Afasta o celular para ler? Dor de cabeça no fim do dia? 👀 Veja os 5 sinais de que está na hora do exame de vista. Consulta com oftalmologista no SÁBADO 12/12, ao lado da Ótica Beira Rio. Agende: WhatsApp 77 99915-7649 #ibotirama #ibotiramaba #oftalmologista #saudedosolhos #cuidandodasuavisao
+**C9 (ter):** Afasta o celular para ler? Dor de cabeça no fim do dia? 👀 Veja os 5 sinais de que está na hora do exame de vista. Consulta com oftalmologista no SÁBADO 12/12, ao lado da Ótica Beira Rio. Agende: WhatsApp 77 99915-7649 #ibotirama #ibotiramaba #oftalmologista #saudedosolhos #cuidandodasuavisao
 
-**P3 (ter):** 👁️ Consulta com OFTALMOLOGISTA no SÁBADO, 12/12, aqui em Ibotirama! Agenda aberta no consultório ao lado da Ótica Beira Rio. Garanta seu horário pelo WhatsApp 77 99915-7649 #ibotirama #oftalmologista #examedevista #cuidandodasuavisao
+**P3 (qua):** 👁️ Consulta com OFTALMOLOGISTA no SÁBADO, 12/12, aqui em Ibotirama! Agenda aberta no consultório ao lado da Ótica Beira Rio. Garanta seu horário pelo WhatsApp 77 99915-7649 #ibotirama #oftalmologista #examedevista #cuidandodasuavisao
 
 **C10 (qui):** Sol forte e reflexo do rio São Francisco pedem proteção de verdade ☀️🌊 Salve esses 5 cuidados com o seu óculos de sol e mande para quem vai curtir o verão. Modelos com proteção UV na Ótica Beira Rio, Av. Ex-Combatentes, 545. #ibotirama #oculosdesol #saofrancisco #verao #oticabeirario
 
@@ -44,5 +44,5 @@ Já agendados no Postiz (lote da consulta 12/12): de 01/12 a 12/12, todos os dia
 
 ## Pendente de decisão do usuário
 
-- **Aprovar este lote** para eu agendar no Postiz (07h30 dos posts nos dois perfis).
+- ✅ Lote aprovado em 30/11 e agendado no Postiz (07h30, nos dois perfis). C9 e P3 passaram um dia para frente porque o horário de segunda já tinha passado.
 - **Black Friday / Natal:** se houver oferta na ótica, preciso das condições exatas (não invento promoção).
