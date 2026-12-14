@@ -26,9 +26,9 @@
   .L { left: 140px; right: 80px; }
   .Lp { left: 80px; right: 80px; }
   .sub { font-size: 28px; font-weight: 800; letter-spacing: 8px; text-transform: uppercase; }
-  .big { font-family: Anton, sans-serif; text-transform: uppercase; line-height: .93; letter-spacing: -1px; }
+  .big { font-family: Anton, sans-serif; text-transform: uppercase; line-height: 1.06; letter-spacing: 1.5px; }
   .y { color: var(--y); }
-  .body { font-size: 44px; font-weight: 600; line-height: 1.35; }
+  .body { font-size: 44px; font-weight: 600; line-height: 1.5; letter-spacing: .2px; }
   .body b { color: var(--y); font-weight: 800; }
   .pill { display: inline-block; background: var(--y); color: var(--b2); font-weight: 900; font-size: 36px; padding: 20px 38px; border-radius: 999px; }
   .chip { display: inline-block; background: var(--w); color: var(--b2); font-weight: 900; font-size: 34px; padding: 14px 30px; border-radius: 16px; letter-spacing: 2px; }
@@ -65,10 +65,10 @@ const curve = '<div class="curve"></div><div class="curve2"></div>';
 const side = (img, sub, lines, body, pill) => `<div class="s"><img class="photo" src="${img}" style="top:-300px">
   <div class="shade" style="background:linear-gradient(0deg, rgba(7,29,82,1) 0%, rgba(7,29,82,1) 24%, rgba(11,46,122,.9) 40%, rgba(11,46,122,.2) 56%, rgba(11,46,122,0) 66%), linear-gradient(180deg, rgba(7,29,82,.5) 0%, rgba(7,29,82,0) 14%)"></div>
   <div class="abs Lp" style="bottom:480px">
-    <div class="sub" style="margin-bottom:22px">${sub}</div>
-    <div class="big" style="font-size:124px">${lines}</div>
-    <div class="body" style="margin-top:26px;font-size:42px">${body}</div>
-    <div style="margin-top:34px"><span class="pill">${pill}</span></div>
+    <div class="sub" style="margin-bottom:30px">${sub}</div>
+    <div class="big" style="font-size:116px">${lines}</div>
+    <div class="body" style="margin-top:40px;font-size:42px">${body}</div>
+    <div style="margin-top:44px"><span class="pill">${pill}</span></div>
   </div>${foot}</div>`;
 const S = [
   side('flow/O02-S.jpg', 'NOVO POST NO FEED', 'ÓCULOS DE SOL:<br><span class="y">COMO ESCOLHER</span>', 'Veja as <b>5 dicas</b> no feed e salve para lembrar.', 'VEJA NO FEED 👆'),

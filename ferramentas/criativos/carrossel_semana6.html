@@ -27,10 +27,14 @@
   .curve2 { position: absolute; z-index: 1; left: -1268px; top: -200px; width: 1300px; height: 1750px; border-radius: 50%; border-right: 10px solid var(--y); }
 
   .sub { left: 80px; top: 120px; font-size: 26px; font-weight: 700; letter-spacing: 9px; text-transform: uppercase; opacity: .95; }
-  .big { left: 76px; font-family: Anton, sans-serif; text-transform: uppercase; line-height: .92; letter-spacing: -1px; }
+  .big { left: 76px; font-family: Anton, sans-serif; text-transform: uppercase; line-height: 1.06; letter-spacing: 1.5px; }
+  .big > div + div { margin-top: 6px; }
+  .stack .big > div { white-space: nowrap; }
   .big .y { color: var(--y); }
   .big .it { font-family: Mont; font-weight: 800; font-style: italic; text-transform: none; letter-spacing: -2px; color: var(--y); }
-  .body { left: 80px; font-size: 32px; font-weight: 600; line-height: 1.35; }
+  .body { left: 80px; font-size: 32px; font-weight: 600; line-height: 1.5; letter-spacing: .2px; }
+  .stack { display: flex; flex-direction: column; align-items: flex-start; }
+  .stack > .big, .stack > .body { position: static; }
   .body b { color: var(--y); font-weight: 800; }
   .pill { left: 80px; background: var(--y); color: var(--b2); font-weight: 800; font-size: 30px; padding: 16px 32px; border-radius: 999px; line-height: 1.2; }
 
@@ -65,15 +69,19 @@ const curve = '<div class="curve"></div><div class="curve2"></div>';
 // cover: photo with person on the right, giant condensed title on the left
 const cover = (n, img, pos, sub, lines, body, pill) => `<div class="s"><img class="photo" src="${img}" style="object-position:${pos}"><div class="shadeL"></div>
   <div class="abs sub">${sub}</div>
-  <div class="abs big" style="top:200px">${lines}</div>
-  <div class="abs body" style="top:${body[0]}px;width:500px">${body[1]}</div>
-  <div class="abs pill" style="top:${body[0] + 190}px">${pill}</div>${foot(0, n)}</div>`;
+  <div class="abs stack" style="left:76px;top:196px;width:560px">
+    <div class="big">${lines}</div>
+    <div class="body" style="margin-top:56px;width:500px;padding-left:4px">${body[1]}</div>
+    <div class="pill" style="position:static;margin-top:44px;margin-left:4px">${pill}</div>
+  </div>${foot(0, n)}</div>`;
 // numbered tip
 const tip = (p, n, sub, k, icon, title, txt) => `<div class="s">${curve}
   <div class="abs sub" style="left:140px">${sub}</div><div class="abs icon">${icon}</div>
-  <div class="abs n" style="left:140px;top:250px">${k}</div>
-  <div class="abs big" style="left:140px;top:560px;font-size:112px;width:860px">${title}</div>
-  <div class="abs body" style="left:140px;top:880px;width:840px;font-size:40px">${txt}</div>${foot(p, n)}</div>`;
+  <div class="abs stack" style="left:140px;top:250px;width:860px">
+    <div class="n" style="position:static">${k}</div>
+    <div class="big" style="font-size:104px;margin-top:64px">${title}</div>
+    <div class="body" style="font-size:40px;margin-top:48px;width:840px">${txt}</div>
+  </div>${foot(p, n)}</div>`;
 const myth = (p, n, isM, icon, title, txt) => `<div class="s">${curve}
   <div class="abs sub" style="left:140px">MITO OU VERDADE?</div><div class="abs icon">${icon}</div>
   <div class="abs tag ${isM ? 'm' : 'v'}" style="left:140px;top:230px">${isM ? 'MITO ❌' : 'VERDADE ✅'}</div>
@@ -97,8 +105,8 @@ const shape = (p, n, title, s, k, txt) => `<div class="s">${curve}
   <div class="abs body" style="left:140px;top:780px;width:840px;font-size:42px">${txt}</div>${foot(p, n)}</div>`;
 const cta = (n, lines, items) => `<div class="s">${curve}
   <div class="abs sub" style="left:140px">GOSTOU DO CONTEÚDO?</div>
-  <div class="abs big" style="left:140px;top:190px;font-size:140px">${lines}</div>
-  <div class="abs check" style="left:140px;top:610px">${items.map(([e, t, g]) => `<div class="${g ? 'g' : ''}"><span>${e}</span>${t}</div>`).join('')}</div>${foot(n, n)}</div>`;
+  <div class="abs big" style="left:140px;top:190px;font-size:132px">${lines}</div>
+  <div class="abs check" style="left:140px;top:640px">${items.map(([e, t, g]) => `<div class="${g ? 'g' : ''}"><span>${e}</span>${t}</div>`).join('')}</div>${foot(n, n)}</div>`;
 
 const CTA_ITEMS = [['🔖','Salve para lembrar'],['📤','Mande para quem precisa'],['👓','Siga a Ótica Beira Rio'],['💬','Chame no WhatsApp', true]];
 
@@ -107,7 +115,7 @@ const MASKLESS = '50% 30%';
 CONS = false;
 C.c14 = [
   cover(7,'flow/O02.jpg','50% 30%;left:auto;right:-130px;width:1080px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)','DICAS DA ÓTICA BEIRA RIO',
-    '<div style="font-size:100px">ÓCULOS</div><div style="font-size:100px">DE SOL:</div><div style="font-size:100px" class="y">COMO ESCOLHER</div>',
+    '<div style="font-size:92px">ÓCULOS</div><div style="font-size:92px">DE SOL:</div><div style="font-size:92px" class="y">COMO ESCOLHER</div>',
     [740,'Antes de levar, confira <b>5 pontos</b> que fazem diferença no dia a dia.'],'ARRASTE PARA O LADO ➜'),
   tip(2,7,'ANTES DE ESCOLHER','1','☀️','PROTEÇÃO <span class="y">UV</span>','Lente escura sem filtro UV faz a pupila abrir e <b>deixa passar mais radiação</b>. Confirme a proteção.'),
   tip(3,7,'ANTES DE ESCOLHER','2','🌊','LENTE <span class="y">POLARIZADA</span>','Corta o reflexo do rio, da estrada e do carro. <b>Ótima para dirigir</b> e para pescar.'),
