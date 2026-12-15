@@ -28,9 +28,11 @@
   .top .t1 { font-size: 30px; font-weight: 900; letter-spacing: 1px; line-height: 1.1; }
   .top .t2 { font-size: 26px; font-weight: 800; letter-spacing: 2px; }
   .sub { left: 70px; font-size: 26px; font-weight: 800; letter-spacing: 8px; text-transform: uppercase; }
-  .big { left: 66px; font-family: Anton, sans-serif; text-transform: uppercase; line-height: .93; letter-spacing: -1px; font-size: 128px; }
+  .big { left: 66px; font-family: Anton, sans-serif; text-transform: uppercase; line-height: 1.06; letter-spacing: 1.5px; font-size: 120px; white-space: nowrap; }
   .y { color: var(--y); }
-  .body { left: 70px; width: 540px; font-size: 36px; font-weight: 600; line-height: 1.35; }
+  .body { left: 70px; width: 500px; font-size: 36px; font-weight: 600; line-height: 1.5; letter-spacing: .2px; }
+  .stack { display: flex; flex-direction: column; align-items: flex-start; }
+  .stack > * { position: static; }
   .body b { color: var(--y); font-weight: 800; }
   .pill { left: 70px; white-space: nowrap; background: var(--y); color: var(--b2); font-weight: 900; font-size: 32px; padding: 18px 34px; border-radius: 999px; }
   .foot { left: 0; right: 0; display: flex; align-items: flex-end; justify-content: space-between; padding: 0 64px; }
@@ -62,20 +64,22 @@ const topbar = (o) => `<div class="abs top" style="top:${o.top}px"><span class="
 const foot = (o) => `<div class="abs foot" style="bottom:${o.foot}px"><div class="wa">${WA}77 99915-7649</div><div class="logo"><img src="logo_consultorio.png"></div></div>`;
 
 // photo ad: person on the right, title on the left
-const photoAd = (st, img, pos, sub, lines, bodyTop, body, pill) => {
+const photoAd = (st, img, pos, sub, lines, bodyTop, body, pill, shiftSt = 0) => {
   const o = L(st);
-  const bt = (st ? 250 : 0) + bodyTop;
-  return `<div class="a ${st ? 'st' : 'f'}"><img class="photo" src="${F(img)}" style="object-position:${pos}"><div class="shade"></div>
-    ${topbar(o)}<div class="abs sub" style="top:${o.sub}px">${sub}</div>
-    <div class="abs big" style="top:${o.big}px">${lines}</div>
-    <div class="abs body" style="top:${bt}px">${body}</div>
-    <div class="abs pill" style="top:${bt + 200}px">${pill}</div>${foot(o)}</div>`;
+  const sh = st && shiftSt ? `;left:${shiftSt}px;width:calc(100% - ${shiftSt}px);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)` : '';
+  return `<div class="a ${st ? 'st' : 'f'}"><img class="photo" src="${F(img)}" style="object-position:${pos}${sh}"><div class="shade"></div>
+    ${topbar(o)}<div class="abs stack" style="left:66px;top:${st ? 600 : o.sub}px">
+      <div class="sub" style="padding-left:4px">${sub}</div>
+      <div class="big" style="margin-top:34px">${lines}</div>
+      <div class="body" style="margin-top:52px;padding-left:4px">${body}</div>
+      <div class="pill" style="margin-top:44px;margin-left:4px">${pill}</div>
+    </div>${foot(o)}</div>`;
 };
 // designed calendar ad (the cheapest winner of November)
 const calAd = (st) => {
   const o = L(st);
   return `<div class="a ${st ? 'st' : 'f'}"><div class="curve"></div><div class="curve2"></div>${topbar(o)}
-    <div class="abs center" style="top:${o.sub}px;font-family:Anton;font-size:92px">MARQUE NA <span class="y">AGENDA</span></div>
+    <div class="abs center" style="top:${o.sub}px;font-family:Anton;font-size:92px;letter-spacing:1.5px">MARQUE NA <span class="y">AGENDA</span></div>
     <div class="abs cal" style="top:${o.sub + 140}px"><div class="m">DEZEMBRO</div><div class="n">${D}</div><div class="w">${WD}</div></div>
     <div class="abs center" style="top:${o.sub + 790}px;font-size:40px;font-weight:800">Ao lado da <span class="y">Ótica Beira Rio</span></div>
     <div class="abs pill" style="top:${o.sub + 870}px;left:50%;transform:translateX(-50%)">AGENDE PELO WHATSAPP 📲</div>${foot(o)}</div>`;
@@ -95,8 +99,8 @@ const AD = (st) => [
     'Cuide da sua visão com <b>oftalmologista</b> aqui em Ibotirama.', 'AGENDE PELO WHATSAPP 📲')],
   ['07_crianca', photoAd(st, '07_crianca', '62% 30%', 'PAIS, FIQUEM DE OLHO 👀', 'FÉRIAS<br><span class="y">CHEGARAM</span>', 520,
     'Boa hora para levar as crianças ao <b>oftalmologista</b>.', 'AGENDE PELO WHATSAPP 📲')],
-  ['08_casal', photoAd(st, '08_casal', '60% 35%', 'FIM DE ANO 💙', 'FESTAS<br><span class="y">ENXERGANDO</span><br>BEM', 640,
-    'Consulta com <b>oftalmologista</b> antes do Natal, aqui em Ibotirama.', 'GARANTA SEU HORÁRIO 📲')],
+  ['08_casal', photoAd(st, '08_casal', '30% 35%', 'FIM DE ANO 💙', 'FESTAS<br><span class="y">ENXERGANDO</span><br>BEM', 640,
+    'Consulta com <b>oftalmologista</b> antes do Natal, aqui em Ibotirama.', 'GARANTA SEU HORÁRIO 📲', 160)],
   ['09_dirigindo', photoAd(st, '09_dirigindo', '68% 45%', 'DIRIGE À NOITE?', 'O FAROL<br><span class="y">OFUSCA?</span>', 520,
     'Dificuldade para enxergar à noite merece <b>atenção</b>. Faça seu exame.', 'AGENDE PELO WHATSAPP 📲')],
 ];
