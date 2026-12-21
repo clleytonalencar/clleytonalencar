@@ -1,4 +1,4 @@
-# Banco de fotos Flow (geradas em 14/12 a partir de `anuncios/PROMPTS_FOTOS_30.md`)
+# Banco de fotos Flow (lote 1 gerado em 14/12 a partir de `anuncios/PROMPTS_FOTOS_30.md`; lote 2 de ótica, O16 a O30, gerado em 21/12 a partir de `anuncios/FLOW_OTICA_15_PROMPTS.txt`)
 
 - Feed: `CXX.jpg` / `OXX.jpg`, no formato 1080x1350 (4:5).
 - Stories: `CXX-S.jpg` / `OXX-S.jpg`, no formato 1080x1920 (9:16).
@@ -24,3 +24,16 @@
 | C13 | Bebê e mãe (visão desde cedo) | O13 | Primeiro óculos da criança |
 | C14 | Médica explicando com modelo de olho | O14 | Atendente com bandeja de armações |
 | C15 | Atendimento acolhedor à idosa | O15 | Óculos de sol de verão (flat lay) |
+
+## Lote 2 — só Ótica (21/12) · catálogo em `00_catalogo_2.jpg`
+
+| Código | Tema | Código | Tema |
+|---|---|---|---|
+| O16 | Volta às aulas: menino de óculos novo | O24 | Entrega do óculos pronto |
+| O17 | Medição da distância pupilar | O25 | Leitura na rede com óculos de leitura |
+| O18 | Lente fotossensível escura no sol | O26 | Avô e neto de óculos |
+| O19 | Motorista com óculos polarizado | O27 | Armações vistas de cima (fundo azul) |
+| O20 | Senhora escolhendo armação | O28 | Vitrine da ótica à noite |
+| O21 | Óculos no estojo com flanela | O29 | Reflexo do antirreflexo na lente |
+| O22 | Rapaz experimentando óculos de sol | O30 | Rapaz de barco no rio, óculos polarizado |
+| O23 | Casal de óculos de sol na praia do rio | | |
