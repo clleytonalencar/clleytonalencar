@@ -1,0 +1,10 @@
+Generate TWO images for each prompt below (3 prompts, 6 images total).
+1) Feed version: vertical 4:5 (1080x1350). Name the file with the code (O28 ... O30).
+2) Stories version: tall vertical 9:16 (1080x1920). Name the file with the code plus -S (O28-S ... O30-S). Keep the face around the middle height and the top 15% and bottom 15% free of faces and important details.
+Rules for every image: photorealistic, no text, no letters, no logos, no brand marks, no watermark. People must not resemble any celebrity. Keep the LEFT half of the frame empty (for a title added later) and the subject on the RIGHT. Royal blue color grading (#1450C8 to #0B2E7A).
+
+O28: Photorealistic photo of a Brazilian young woman around 28 years old looking at an optical store display window from the outside in the early evening, the window glowing with eyeglass frames on shelves, curious smile, placed on the RIGHT third of the frame with the LEFT half empty for text, background: evening street heavily blurred in deep royal blue tones (#1450C8 to #0B2E7A), soft warm key light, shallow depth of field, 85mm lens, natural skin texture, no text, no logos, no brand marks, no watermark
+
+O29: Photorealistic macro close-up of fingers holding a single eyeglass lens toward the light, the lens showing a subtle green-purple anti-reflective coating reflection, placed on the RIGHT side of the frame with the LEFT half empty for text, background heavily blurred with soft yellow (#F5C518) bokeh over royal blue tones (#1450C8 to #0B2E7A), soft warm key light, shallow depth of field, 85mm lens, natural skin texture, no text, no logos, no brand marks, no watermark
+
+O30: Photorealistic photo of a Brazilian man around 35 years old from Bahia sitting in a small wooden boat on a wide river wearing polarized sunglasses and a light shirt, calm smile, placed on the RIGHT third of the frame with the LEFT half empty for text, background: river and sky heavily blurred and color graded toward royal blue tones (#1450C8 to #0B2E7A), bright sun, soft warm key light, shallow depth of field, 85mm lens, natural skin texture, no text, no logos, no brand marks, no watermark
