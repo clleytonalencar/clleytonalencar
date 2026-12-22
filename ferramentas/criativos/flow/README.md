@@ -37,3 +37,16 @@
 | O21 | Óculos no estojo com flanela | O29 | Reflexo do antirreflexo na lente |
 | O22 | Rapaz experimentando óculos de sol | O30 | Rapaz de barco no rio, óculos polarizado |
 | O23 | Casal de óculos de sol na praia do rio | | |
+
+## Lote 3 — só Consultório (21/12) · catálogo em `00_catalogo_3.jpg` · prompts em `anuncios/FLOW_CONSULTORIO_12_PROMPTS.txt`
+
+| Código | Tema | Código | Tema |
+|---|---|---|---|
+| C16 | Senhor no exame (glaucoma, pressão do olho) | C22 | Menino na piscina (cloro, verão) |
+| C17 | Menina com armação de prova no colo da mãe | C23 | Trabalhador com óculos de proteção |
+| C18 | Adolescente no celular à noite (telas) | C24 | Sala de exame vazia |
+| C19 | Olho vermelho (conjuntivite) | C25 | Colocando lente de contato |
+| C20 | Afastando o celular para ler (vista cansada) | C26 | Olho saudável de perto |
+| C21 | Medindo a pressão (pressão alta e olhos) | C27 | Casal de idosos na sala de espera |
+
+- C24 e C27 mostram ambientes gerados por IA. Use só como ilustração e nunca apresente como o consultório real.
