@@ -74,6 +74,13 @@ const ad = (img, sh, sub, lines, body, pill, size = 116) => st
         <div class="sub" style="padding-left:4px">${sub}</div><div class="big" style="margin-top:34px;font-size:${size}px">${lines}</div>
         <div class="body" style="margin-top:52px;padding-left:4px;width:470px">${body}</div>
         <div class="pill" style="margin-top:44px;margin-left:4px">${pill}</div></div>${foot(44)}</div>`;
+// feed for C20: the phone is on the left of the photo, so the text goes above and below it.
+const phoneAd = () => `<div class="a f"><img class="photo" src="flow/C20.jpg" style="top:150px">
+    <div class="shade" style="background:linear-gradient(180deg,rgba(11,46,122,1) 0%,rgba(11,46,122,.96) 13%,rgba(11,46,122,.55) 30%,rgba(11,46,122,0) 42%),linear-gradient(0deg,rgba(7,29,82,1) 0%,rgba(7,29,82,.97) 22%,rgba(11,46,122,.55) 34%,rgba(11,46,122,0) 46%)"></div>
+    ${topbar(40)}<div class="abs stack" style="left:66px;top:190px"><div class="sub" style="padding-left:4px">QUEM NUNCA? 😅</div>
+      <div class="big" style="margin-top:30px;font-size:100px">AFASTA O CELULAR<br><span class="y">PRA LER?</span></div></div>
+    <div class="abs stack" style="left:70px;bottom:170px"><div class="body" style="width:620px">Pode ser <b>vista cansada</b>.<br>Faça seu exame.</div>
+      <div class="pill" style="margin-top:36px">${Z}</div></div>${foot(44)}</div>`;
 const cal = (title) => { const o = st ? 400 : 190; return `<div class="a ${st ? 'st' : 'f'}"><div class="curve"></div><div class="curve2"></div>${topbar(st ? 250 : 40)}
     <div class="abs center" style="top:${o}px;font-family:Anton;font-size:92px;letter-spacing:1.5px">${title}</div>
     <div class="abs cal" style="top:${o + 172}px"><div class="m">${MONTH}</div><div class="n">${D}</div><div class="w">${WD}</div></div>
@@ -90,7 +97,7 @@ const SETS = {
     ['05_amanha', cal('É <span class="y">AMANHÃ!</span>')],
     ['06_calendario', cal('MARQUE NA <span class="y">AGENDA</span>')],
     ['07_hoje', cal('É <span class="y">HOJE!</span>')],
-    ['08_celular', ad('C20', 0, 'QUEM NUNCA? 😅', 'AFASTA O CELULAR<br><span class="y">PRA LER?</span>', 'Pode ser <b>vista cansada</b>. Faça seu exame.', Z)],
+    ['08_celular', st ? ad('C20', 0, 'QUEM NUNCA? 😅', 'AFASTA O CELULAR<br><span class="y">PRA LER?</span>', 'Pode ser <b>vista cansada</b>. Faça seu exame.', Z) : phoneAd()],
   ],
   b: [
     ['01_abertura', ad('C02', 110, 'NOVA DATA', `${WD}<br><span class="y">${DATE}</span>`, near, Z, 120)],
