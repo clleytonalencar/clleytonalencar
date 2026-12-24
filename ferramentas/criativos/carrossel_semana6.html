@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Carrosséis — padrão Ótica Beira Rio</title>
+<style>
+  @font-face { font-family: Anton; src: url(fonts/anton-latin-400-normal.woff2); }
+  @font-face { font-family: Mont; font-weight: 500; src: url(fonts/montserrat-latin-500-normal.woff2); }
+  @font-face { font-family: Mont; font-weight: 600; src: url(fonts/montserrat-latin-600-normal.woff2); }
+  @font-face { font-family: Mont; font-weight: 700; src: url(fonts/montserrat-latin-700-normal.woff2); }
+  @font-face { font-family: Mont; font-weight: 800; src: url(fonts/montserrat-latin-800-normal.woff2); }
+  @font-face { font-family: Mont; font-weight: 900; src: url(fonts/montserrat-latin-900-normal.woff2); }
+  @font-face { font-family: Mont; font-weight: 800; font-style: italic; src: url(fonts/montserrat-latin-800-italic.woff2); }
+  :root { --b1: #1450C8; --b2: #0B2E7A; --b3: #071d52; --y: #F5C518; --w: #fff; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: Mont, sans-serif; color: var(--w); background: #000; }
+  .s { position: relative; width: 1080px; height: 1350px; overflow: hidden; margin-bottom: 20px;
+    background: linear-gradient(150deg, var(--b1) 0%, var(--b2) 55%, var(--b3) 100%); }
+  .abs { position: absolute; z-index: 3; }
+  .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+  .shadeL { position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(90deg, rgba(11,46,122,.96) 0%, rgba(11,46,122,.85) 30%, rgba(11,46,122,.25) 58%, rgba(11,46,122,0) 75%),
+                linear-gradient(0deg, rgba(7,29,82,.95) 0%, rgba(7,29,82,0) 26%); }
+  /* white curve on the left edge, as in the feed */
+  .curve { position: absolute; z-index: 1; left: -1230px; top: -200px; width: 1300px; height: 1750px; border-radius: 50%;
+    border-right: 26px solid rgba(255,255,255,.95); box-shadow: 20px 0 0 0 rgba(245,197,24,.0); }
+  .curve2 { position: absolute; z-index: 1; left: -1268px; top: -200px; width: 1300px; height: 1750px; border-radius: 50%; border-right: 10px solid var(--y); }
+
+  .sub { left: 80px; top: 120px; font-size: 26px; font-weight: 700; letter-spacing: 9px; text-transform: uppercase; opacity: .95; }
+  .big { left: 76px; font-family: Anton, sans-serif; text-transform: uppercase; line-height: 1.06; letter-spacing: 1.5px; }
+  .big > div + div { margin-top: 6px; }
+  .stack .big > div { white-space: nowrap; }
+  .big .y { color: var(--y); }
+  .big .it { font-family: Mont; font-weight: 800; font-style: italic; text-transform: none; letter-spacing: -2px; color: var(--y); }
+  .body { left: 80px; font-size: 32px; font-weight: 600; line-height: 1.5; letter-spacing: .2px; }
+  .stack { display: flex; flex-direction: column; align-items: flex-start; }
+  .stack > .big, .stack > .body { position: static; }
+  .body b { color: var(--y); font-weight: 800; }
+  .pill { left: 80px; background: var(--y); color: var(--b2); font-weight: 800; font-size: 30px; padding: 16px 32px; border-radius: 999px; line-height: 1.2; }
+
+  .foot { left: 0; right: 0; bottom: 0; height: 190px; display: flex; align-items: flex-end; justify-content: space-between; padding: 0 70px 46px; }
+  .wa { display: flex; align-items: center; gap: 12px; font-size: 32px; font-weight: 800; }
+  .wa svg { width: 42px; height: 42px; }
+  .logo { text-align: center; }
+  .logo img { width: 250px; display: block; }
+  .logo small { display: block; font-size: 15px; font-weight: 800; letter-spacing: 4px; margin-top: 2px; }
+  .page { font-size: 26px; font-weight: 800; letter-spacing: 3px; opacity: .8; }
+
+  .n { left: 70px; font-family: Anton; font-size: 300px; line-height: .8; color: var(--y); }
+  .icon { right: 90px; top: 150px; font-size: 170px; line-height: 1; }
+  .tag { left: 80px; top: 200px; font-family: Anton; font-size: 64px; padding: 6px 30px 10px; border-radius: 16px; letter-spacing: 1px; }
+  .tag.m { background: var(--w); color: var(--b2); }
+  .tag.v { background: var(--y); color: var(--b2); }
+  .check { left: 80px; right: 80px; display: grid; gap: 22px; }
+  .check div { display: flex; gap: 22px; align-items: center; background: rgba(255,255,255,.1); border-radius: 22px; padding: 22px 28px; font-size: 40px; font-weight: 800; }
+  .check div span { flex: none; width: 60px; height: 60px; border-radius: 50%; background: var(--y); color: var(--b2); display: flex; align-items: center; justify-content: center; font-size: 40px; }
+  .check div.g { background: #25d366; }
+  .face { right: 70px; top: 300px; width: 400px; height: 400px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const WA = '<svg viewBox="0 0 24 24"><path fill="#25d366" d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.3A10 10 0 1 0 12 2z"/><path fill="#fff" d="M16.5 14.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3z"/></svg>';
+let CONS = false; // consultation pieces carry the consultório logo
+const foot = (p, n) => `<div class="abs foot"><div class="wa">${WA}77 99915-7649</div>${p ? `<div class="page">${p}/${n}</div>` : ''}<div class="logo">${CONS ? '<img src="logo_consultorio.png" style="width:190px">' : '<img src="logo_transp.png"><small>CUIDANDO DA SUA VISÃO!</small>'}</div></div>`;
+const curve = '<div class="curve"></div><div class="curve2"></div>';
+
+// cover: photo with person on the right, giant condensed title on the left
+const cover = (n, img, pos, sub, lines, body, pill) => `<div class="s"><img class="photo" src="${img}" style="object-position:${pos}"><div class="shadeL"></div>
+  <div class="abs sub">${sub}</div>
+  <div class="abs stack" style="left:76px;top:196px;width:560px">
+    <div class="big">${lines}</div>
+    <div class="body" style="margin-top:56px;width:500px;padding-left:4px">${body[1]}</div>
+    <div class="pill" style="position:static;margin-top:44px;margin-left:4px">${pill}</div>
+  </div>${foot(0, n)}</div>`;
+// numbered tip
+const tip = (p, n, sub, k, icon, title, txt) => `<div class="s">${curve}
+  <div class="abs sub" style="left:140px">${sub}</div><div class="abs icon">${icon}</div>
+  <div class="abs stack" style="left:140px;top:250px;width:860px">
+    <div class="n" style="position:static">${k}</div>
+    <div class="big" style="font-size:104px;margin-top:64px">${title}</div>
+    <div class="body" style="font-size:40px;margin-top:48px;width:840px">${txt}</div>
+  </div>${foot(p, n)}</div>`;
+const myth = (p, n, isM, icon, title, txt) => `<div class="s">${curve}
+  <div class="abs sub" style="left:140px">MITO OU VERDADE?</div><div class="abs icon">${icon}</div>
+  <div class="abs tag ${isM ? 'm' : 'v'}" style="left:140px;top:230px">${isM ? 'MITO ❌' : 'VERDADE ✅'}</div>
+  <div class="abs big" style="left:140px;top:400px;font-size:104px;width:860px">${title}</div>
+  <div class="abs body" style="left:140px;top:820px;width:840px;font-size:40px">${txt}</div>${foot(p, n)}</div>`;
+const face = (shape) => ({
+  redondo: '<circle cx="200" cy="210" r="160"/>', quadrado: '<rect x="50" y="50" width="300" height="320" rx="36"/>',
+  oval: '<ellipse cx="200" cy="210" rx="130" ry="180"/>', coracao: '<path d="M50 80 Q200 15 350 80 Q350 240 200 390 Q50 240 50 80 Z"/>',
+}[shape]);
+const glasses = (k) => ({
+  rect: '<rect x="85" y="175" width="100" height="66" rx="10"/><rect x="215" y="175" width="100" height="66" rx="10"/><path d="M185 205 h30"/>',
+  round: '<circle cx="138" cy="208" r="50"/><circle cx="262" cy="208" r="50"/><path d="M188 203 h24"/>',
+  any: '<rect x="88" y="176" width="96" height="64" rx="28"/><rect x="216" y="176" width="96" height="64" rx="28"/><path d="M184 205 h32"/>',
+  aviator: '<path d="M85 180 h100 q0 66 -48 66 q-52 0 -52 -66z"/><path d="M215 180 h100 q0 66 -52 66 q-48 0 -48 -66z"/><path d="M185 190 h30"/>',
+}[k]);
+const shape = (p, n, title, s, k, txt) => `<div class="s">${curve}
+  <div class="abs sub" style="left:140px">FORMATO DO ROSTO</div>
+  <svg class="abs face" viewBox="0 0 400 400"><g fill="rgba(255,255,255,.1)" stroke="#fff" stroke-width="8">${face(s)}</g>
+    <g fill="rgba(245,197,24,.2)" stroke="#F5C518" stroke-width="9" stroke-linejoin="round">${glasses(k)}</g></svg>
+  <div class="abs big" style="left:140px;top:230px;font-size:120px;width:480px">${title}</div>
+  <div class="abs body" style="left:140px;top:780px;width:840px;font-size:42px">${txt}</div>${foot(p, n)}</div>`;
+const cta = (n, lines, items) => `<div class="s">${curve}
+  <div class="abs sub" style="left:140px">GOSTOU DO CONTEÚDO?</div>
+  <div class="abs big" style="left:140px;top:190px;font-size:132px">${lines}</div>
+  <div class="abs check" style="left:140px;top:640px">${items.map(([e, t, g]) => `<div class="${g ? 'g' : ''}"><span>${e}</span>${t}</div>`).join('')}</div>${foot(n, n)}</div>`;
+
+const CTA_ITEMS = [['🔖','Salve para lembrar'],['📤','Mande para quem precisa'],['👓','Siga a Ótica Beira Rio'],['💬','Chame no WhatsApp', true]];
+
+const C = {};
+const MASKLESS = '50% 30%';
+CONS = false;
+C.c14 = [
+  cover(7,'flow/O02.jpg','50% 30%;left:auto;right:-130px;width:1080px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)','DICAS DA ÓTICA BEIRA RIO',
+    '<div style="font-size:92px">ÓCULOS</div><div style="font-size:92px">DE SOL:</div><div style="font-size:92px" class="y">COMO ESCOLHER</div>',
+    [740,'Antes de levar, confira <b>5 pontos</b> que fazem diferença no dia a dia.'],'ARRASTE PARA O LADO ➜'),
+  tip(2,7,'ANTES DE ESCOLHER','1','☀️','PROTEÇÃO <span class="y">UV</span>','Lente escura sem filtro UV faz a pupila abrir e <b>deixa passar mais radiação</b>. Confirme a proteção.'),
+  tip(3,7,'ANTES DE ESCOLHER','2','🌊','LENTE <span class="y">POLARIZADA</span>','Corta o reflexo do rio, da estrada e do carro. <b>Ótima para dirigir</b> e para pescar.'),
+  tip(4,7,'ANTES DE ESCOLHER','3','📐','TAMANHO <span class="y">CERTO</span>','Precisa cobrir bem os olhos e <b>não apertar</b> atrás da orelha nem no nariz.'),
+  tip(5,7,'ANTES DE ESCOLHER','4','🎨','COR DA <span class="y">LENTE</span>','Cinza mantém as cores naturais. Marrom <b>aumenta o contraste</b>. Escolha pelo seu uso.'),
+  tip(6,7,'ANTES DE ESCOLHER','5','🚗','NUNCA NO <span class="y">PAINEL DO CARRO</span>','O calor deforma a armação e estraga a lente. Guarde <b>sempre no estojo</b>.'),
+  cta(7,'VENHA<br><span class="y">EXPERIMENTAR!</span>', [['📍','Av. Ex-Combatentes, 545'],['😎','Modelos para todos os estilos'],['🔖','Salve para lembrar'],['💬','Chame no WhatsApp', true]]),
+];
+C.l3 = [cover(1,'flow/O11.jpg','70% 50%','PRESENTE DE NATAL 🎄',
+  '<div style="font-size:104px">PRESENTE</div><div style="font-size:104px">QUE SE USA</div><div style="font-size:104px" class="y">TODO DIA</div>',
+  [740,'Um óculos novo para quem você ama. Venha escolher com a <b>ajuda da nossa equipe</b>.'],'AV. EX-COMBATENTES, 545 📍')];
+C.l2 = [cover(1,'flow/O10.jpg','50% 30%;left:auto;right:-90px;width:1080px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)','ANTES DAS FESTAS',
+  '<div style="font-size:100px">ÓCULOS</div><div style="font-size:100px">PRONTO PARA</div><div style="font-size:100px" class="y">AS FOTOS</div>',
+  [740,'Passe na Ótica Beira Rio para <b>limpar e ajustar</b> o seu óculos antes do Natal.'],'AV. EX-COMBATENTES, 545 📍')];
+C.c15 = [
+  cover(6,'flow/O05.jpg','70% 40%','CUIDADOS COM O ÓCULOS',
+    '<div style="font-size:108px">COMO</div><div style="font-size:108px">LIMPAR SEU</div><div style="font-size:108px" class="y">ÓCULOS</div>',
+    [740,'Lente arranhada atrapalha a visão. Veja <b>4 cuidados</b> que fazem o óculos durar mais.'],'ARRASTE PARA O LADO ➜'),
+  tip(2,6,'LIMPEZA CERTA','1','💧','ÁGUA E <span class="y">SABÃO NEUTRO</span>','Lave as lentes em água corrente com <b>uma gota de detergente neutro</b>.'),
+  tip(3,6,'LIMPEZA CERTA','2','🧽','SÓ <span class="y">FLANELA LIMPA</span>','Seque com flanela de microfibra. <b>Camiseta e papel</b> arranham a lente.'),
+  tip(4,6,'LIMPEZA CERTA','3','🚫','NADA DE <span class="y">ÁLCOOL</span>','Álcool e produtos de limpeza da casa podem <b>estragar o antirreflexo</b>.'),
+  tip(5,6,'LIMPEZA CERTA','4','👓','SEMPRE NO <span class="y">ESTOJO</span>','Nunca apoie com a lente para baixo. Fora do rosto, <b>guarde no estojo</b>.'),
+  cta(6,'PRECISA DE<br><span class="y">AJUSTE?</span>', [['📍','Av. Ex-Combatentes, 545'],['🔧','Ajuste e limpeza na loja'],['🔖','Salve para lembrar'],['💬','Chame no WhatsApp', true]]),
+];
+CONS = true;
+C.l4 = [cover(1,'flow/C08.jpg','68% 30%','CONSULTA · TERÇA 22/12',
+  '<div style="font-size:100px">DIABETES</div><div style="font-size:100px">TAMBÉM AFETA</div><div style="font-size:100px" class="y">OS OLHOS</div>',
+  [740,'Quem tem diabetes deve fazer <b>exame de vista todo ano</b>, mesmo enxergando bem.'],'CONSULTA TERÇA 22/12 📅')];
+C.l5 = [cover(1,'flow/C04.jpg','66% 30%','CONSULTA · TERÇA 22/12',
+  '<div style="font-size:104px">VISTA</div><div style="font-size:104px">EMBAÇADA</div><div style="font-size:104px" class="y">AOS POUCOS?</div>',
+  [740,'Com a idade, pode ser <b>catarata</b>. Só o exame com oftalmologista confirma.'],'CONSULTA TERÇA 22/12 📅')];
+document.getElementById('root').innerHTML = Object.entries(C).map(([k, slides]) =>
+  slides.map((s, i) => s.replace('<div class="s"', `<div class="s" id="${k}s${i+1}"`)).join('')).join('');
+</script>
+</body>
+</html>
