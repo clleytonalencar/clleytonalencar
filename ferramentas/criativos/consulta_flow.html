@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Anúncios de consulta — padrão Ótica Beira Rio</title>
+<style>
+  @font-face { font-family: Anton; src: url(fonts/anton-latin-400-normal.woff2); }
+  @font-face { font-family: Mont; font-weight: 600; src: url(fonts/montserrat-latin-600-normal.woff2); }
+  @font-face { font-family: Mont; font-weight: 700; src: url(fonts/montserrat-latin-700-normal.woff2); }
+  @font-face { font-family: Mont; font-weight: 800; src: url(fonts/montserrat-latin-800-normal.woff2); }
+  @font-face { font-family: Mont; font-weight: 900; src: url(fonts/montserrat-latin-900-normal.woff2); }
+  :root { --b1: #1450C8; --b2: #0B2E7A; --b3: #071d52; --y: #F5C518; --w: #fff; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: Mont, sans-serif; color: var(--w); background: #000; }
+  .a { position: relative; width: 1080px; overflow: hidden; margin-bottom: 20px;
+    background: linear-gradient(150deg, var(--b1) 0%, var(--b2) 55%, var(--b3) 100%); }
+  .f { height: 1350px; } .st { height: 1920px; }
+  .abs { position: absolute; z-index: 3; }
+  .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+  .shade { position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(90deg, rgba(11,46,122,.97) 0%, rgba(11,46,122,.88) 32%, rgba(11,46,122,.3) 58%, rgba(11,46,122,0) 74%),
+                linear-gradient(0deg, rgba(7,29,82,.96) 0%, rgba(7,29,82,0) 24%),
+                linear-gradient(180deg, rgba(7,29,82,.85) 0%, rgba(7,29,82,0) 18%); }
+  .curve { position: absolute; z-index: 1; left: -1230px; top: -300px; width: 1300px; height: 2600px; border-radius: 50%; border-right: 26px solid rgba(255,255,255,.95); }
+  .curve2 { position: absolute; z-index: 1; left: -1268px; top: -300px; width: 1300px; height: 2600px; border-radius: 50%; border-right: 10px solid var(--y); }
+  .top { left: 60px; right: 60px; background: var(--y); color: var(--b2); border-radius: 22px; padding: 18px 26px; display: flex; align-items: center; gap: 18px; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+  .top .e { font-size: 50px; }
+  .top .t1 { font-size: 30px; font-weight: 900; letter-spacing: 1px; line-height: 1.1; }
+  .top .t2 { font-size: 26px; font-weight: 800; letter-spacing: 2px; }
+  .sub { left: 70px; font-size: 26px; font-weight: 800; letter-spacing: 8px; text-transform: uppercase; }
+  .big { left: 66px; font-family: Anton, sans-serif; text-transform: uppercase; line-height: 1.06; letter-spacing: 1.5px; font-size: 120px; white-space: nowrap; }
+  .y { color: var(--y); }
+  .body { left: 70px; width: 500px; font-size: 36px; font-weight: 600; line-height: 1.5; letter-spacing: .2px; }
+  .stack { display: flex; flex-direction: column; align-items: flex-start; }
+  .stack > * { position: static; }
+  .body b { color: var(--y); font-weight: 800; }
+  .pill { left: 70px; white-space: nowrap; background: var(--y); color: var(--b2); font-weight: 900; font-size: 32px; padding: 18px 34px; border-radius: 999px; }
+  .foot { left: 0; right: 0; display: flex; align-items: flex-end; justify-content: space-between; padding: 0 64px; }
+  .wa { display: flex; align-items: center; gap: 12px; font-size: 34px; font-weight: 900; }
+  .wa svg { width: 46px; height: 46px; }
+  .logo { text-align: center; }
+  .logo img { width: 200px; display: block; }
+  .logo small { display: block; font-size: 14px; font-weight: 800; letter-spacing: 4px; margin-top: 2px; }
+  .cal { left: 50%; transform: translateX(-50%); width: 560px; background: var(--w); color: var(--b2); border-radius: 36px; overflow: hidden; text-align: center; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+  .cal .m { background: var(--y); font-family: Anton; font-size: 64px; padding: 14px 0 18px; letter-spacing: 2px; }
+  .cal .n { font-family: Anton; font-size: 300px; line-height: 1; padding-top: 20px; }
+  .cal .w { font-size: 50px; font-weight: 900; padding: 6px 0 34px; letter-spacing: 4px; }
+  .center { left: 0; right: 0; text-align: center; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+// Consultation pieces for one date, using the Flow photo bank (C = consultório).
+// ?d=09&m=01&wd=SÁBADO&set=a|b&fmt=feed|story
+const q = new URLSearchParams(location.search);
+const D = q.get('d'), M = q.get('m'), WD = q.get('wd'), SET = q.get('set'), st = q.get('fmt') === 'story';
+const DATE = `${D}/${M}`;
+const MONTH = ['JANEIRO','FEVEREIRO','MARÇO','ABRIL','MAIO','JUNHO','JULHO','AGOSTO','SETEMBRO','OUTUBRO','NOVEMBRO','DEZEMBRO'][+M - 1];
+const WA = '<svg viewBox="0 0 24 24"><path fill="#25d366" d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.3A10 10 0 1 0 12 2z"/><path fill="#fff" d="M16.5 14.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3z"/></svg>';
+const MASK = '-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)';
+const topbar = (t) => `<div class="abs top" style="top:${t}px"><span class="e">👁️</span><div><div class="t1">CONSULTA COM OFTALMOLOGISTA</div><div class="t2">${WD}, ${DATE} · IBOTIRAMA</div></div></div>`;
+const foot = (b) => `<div class="abs foot" style="bottom:${b}px"><div class="wa">${WA}77 99915-7649</div><div class="logo"><img src="logo_consultorio.png"></div></div>`;
+// feed: person on the right (photo shifted right by `sh` px), text on the left. story: photo up, text at the bottom.
+const ad = (img, sh, sub, lines, body, pill, size = 116) => st
+  ? `<div class="a st"><img class="photo" src="flow/${img}-S.jpg" style="top:-175px;height:1920px">
+      <div class="shade" style="background:linear-gradient(0deg,rgba(7,29,82,1) 0%,rgba(7,29,82,1) 26%,rgba(11,46,122,.92) 42%,rgba(11,46,122,.25) 58%,rgba(11,46,122,0) 68%),linear-gradient(180deg,rgba(7,29,82,.6) 0%,rgba(7,29,82,0) 22%)"></div>
+      ${topbar(250)}<div class="abs stack" style="left:70px;bottom:490px;width:940px">
+        <div class="sub">${sub}</div><div class="big" style="margin-top:26px;font-size:112px">${lines}</div>
+        <div class="body" style="margin-top:36px;width:900px;font-size:40px">${body}</div>
+        <div class="pill" style="margin-top:40px">${pill}</div></div>${foot(250)}</div>`
+  : `<div class="a f"><img class="photo" src="flow/${img}.jpg" style="${sh ? `left:${sh}px;${MASK}` : ''}"><div class="shade"></div>
+      ${topbar(40)}<div class="abs stack" style="left:66px;top:200px">
+        <div class="sub" style="padding-left:4px">${sub}</div><div class="big" style="margin-top:34px;font-size:${size}px">${lines}</div>
+        <div class="body" style="margin-top:52px;padding-left:4px;width:470px">${body}</div>
+        <div class="pill" style="margin-top:44px;margin-left:4px">${pill}</div></div>${foot(44)}</div>`;
+const cal = (title) => { const o = st ? 400 : 190; return `<div class="a ${st ? 'st' : 'f'}"><div class="curve"></div><div class="curve2"></div>${topbar(st ? 250 : 40)}
+    <div class="abs center" style="top:${o}px;font-family:Anton;font-size:92px;letter-spacing:1.5px">${title}</div>
+    <div class="abs cal" style="top:${o + 172}px"><div class="m">${MONTH}</div><div class="n">${D}</div><div class="w">${WD}</div></div>
+    <div class="abs center" style="top:${o + 805}px;font-size:40px;font-weight:800">Ao lado da <span class="y">Ótica Beira Rio</span></div>
+    <div class="abs pill" style="top:${o + 885}px;left:50%;transform:translateX(-50%)">AGENDE PELO WHATSAPP 📲</div>${foot(st ? 250 : 44)}</div>`; };
+const Z = 'AGENDE PELO WHATSAPP 📲';
+const near = 'Consulta com <b>oftalmologista</b> em Ibotirama, ao lado da Ótica Beira Rio.';
+const SETS = {
+  a: [
+    ['01_abertura', ad('C27', 90, 'AGENDA ABERTA', `${WD}<br><span class="y">${DATE}</span>`, near, Z, 132)],
+    ['02_tela', ad('C06', 150, 'MUITA TELA?', 'FIM DO DIA<br><span class="y">VISTA CANSADA?</span>', 'Ardor, dor de cabeça e visão embaçada merecem um <b>exame de vista</b>.', Z, 92)],
+    ['03_crianca', ad('C17', 130, 'PAIS, FIQUEM DE OLHO 👀', 'VOLTA ÀS<br><span class="y">AULAS</span>', 'Leve seu filho para <b>examinar a vista</b> antes das aulas.', Z, 116)],
+    ['04_glaucoma', ad('C16', 190, 'PASSOU DOS 40?', 'EXAMINE<br><span class="y">A VISTA</span>', 'O <b>glaucoma</b> pode não dar sinais no começo. O exame ajuda a descobrir cedo.', Z, 116)],
+    ['05_amanha', cal('É <span class="y">AMANHÃ!</span>')],
+    ['06_calendario', cal('MARQUE NA <span class="y">AGENDA</span>')],
+    ['07_hoje', cal('É <span class="y">HOJE!</span>')],
+    ['08_celular', ad('C20', 0, 'QUEM NUNCA? 😅', 'AFASTA O CELULAR<br><span class="y">PRA LER?</span>', 'Pode ser <b>vista cansada</b>. Faça seu exame.', Z)],
+  ],
+  b: [
+    ['01_abertura', ad('C02', 110, 'NOVA DATA', `${WD}<br><span class="y">${DATE}</span>`, near, Z, 120)],
+    ['02_pressao', ad('C21', 60, 'CUIDE DOS OLHOS', 'TEM PRESSÃO<br><span class="y">ALTA?</span>', 'Ela também pode <b>afetar a visão</b>. Faça seu exame de vista.', Z, 100)],
+    ['03_crianca', ad('C03', 90, 'PAIS, FIQUEM DE OLHO 👀', 'VÊ BEM<br><span class="y">O QUADRO?</span>', 'Dificuldade na escola pode ser <b>falta de óculos</b>. Examine a vista.', Z, 100)],
+    ['04_whats', ad('C10', 110, 'É FÁCIL MARCAR', 'AGENDE<br><span class="y">SEU EXAME</span>', near, Z, 112)],
+    ['05_amanha', cal('É <span class="y">AMANHÃ!</span>')],
+    ['06_calendario', cal('MARQUE NA <span class="y">AGENDA</span>')],
+    ['07_hoje', cal('É <span class="y">HOJE!</span>')],
+    ['08_sol', ad('C11', 0, 'SOL FORTE O ANO TODO', 'SEUS OLHOS<br><span class="y">SENTEM</span>', 'Ardor e vermelhidão que não passam? <b>Procure o oftalmologista</b>.', Z)],
+  ],
+};
+document.getElementById('root').innerHTML = SETS[SET].map(([k, h]) => h.replace('<div class="a ', `<div id="${k}" class="a `)).join('');
+</script>
+</body>
+</html>
