@@ -40,5 +40,27 @@ Feed às 07h30. Stories às 08h, 19h ou, no dia da consulta, 07h (Ibotirama).
 ## Observações
 - Fotos do banco Flow usadas aqui e que não devem se repetir: C02, C03, C06, C10, C11, C16, C17, C20, C21, C27.
 - Dias livres no feed do consultório para as dicas semanais: evitar os dias de feed acima.
-- Sem preço e sem promoção. Anúncio pago ainda não criado (depende do orçamento).
+- Sem preço e sem promoção. Anúncio pago: ver abaixo.
 - Modelo: `ferramentas/criativos/consulta_flow.html` + `shotconsultaflow.js`.
+
+## Anúncio pago da consulta de 09/01 (montado, NÃO publicado)
+
+Orçamento aprovado: R$ 15 por dia, R$ 135 no total, de 31/12 às 06h até o fim de 08/01.
+
+**Bloqueio (24/12):** a Meta recusou a publicação com "Advertiser is missing" (erro 3858634) nos 4 anúncios de remarketing.
+A conta de anúncios não tem anunciante verificado. Só quem tem acesso à conta pode verificar, em
+Meta Business Suite > Autorizações e verificações. A análise leva até 2 dias úteis.
+Nada foi publicado e nada foi gasto.
+
+| Item | ID | Situação |
+|---|---|---|
+| Campanha consulta_09jan | 120251490592270621 | rascunho, sem erro |
+| Conjunto Novos públicos (mínimo R$ 60) | 120251490592860621 | rascunho, 4 anúncios sem erro |
+| Conjunto Remarketing | 120251490592930621 | rascunho, 4 anúncios bloqueados |
+
+Artes nos dois conjuntos: Agenda aberta, Celular, Passou dos 40, Volta às aulas.
+
+Depois da verificação: definir `regional_regulation_identities` (anunciante e pagador) nos conjuntos,
+conferir o rascunho sem erros e publicar a campanha. Conferir isso também na rotina de domingo, 27/12.
+
+A consulta de 27/01 não tem anúncio pago aprovado.
