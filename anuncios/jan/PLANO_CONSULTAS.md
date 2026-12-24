@@ -63,4 +63,7 @@ Artes nos dois conjuntos: Agenda aberta, Celular, Passou dos 40, Volta às aulas
 Depois da verificação: definir `regional_regulation_identities` (anunciante e pagador) nos conjuntos,
 conferir o rascunho sem erros e publicar a campanha. Conferir isso também na rotina de domingo, 27/12.
 
+**Decisão do usuário (24/12):** se a verificação não sair até 30/12, publicar só o conjunto Novos públicos,
+com os mesmos R$ 135. Conferência agendada para 30/12 às 12h. O remarketing entra se a conta for verificada.
+
 A consulta de 27/01 não tem anúncio pago aprovado.
