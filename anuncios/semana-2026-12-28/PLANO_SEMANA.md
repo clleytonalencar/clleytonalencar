@@ -55,3 +55,18 @@ Fotos novas usadas: C13, C18, C19, C22 (consultório) e O13, O16, O19, O20, O23,
 - Nenhuma peça tem preço ou promoção. C01, C14 e C15 (médica gerada por IA) não foram usadas.
 - Fotos que sobram depois desta semana: consultório C01, C14, C15, C23, C24, C25, C26; ótica O06, O15, O17, O18, O21, O22, O25, O27, O28, O29, O30.
 - O consultório tem só 4 fotos livres sem a médica de IA (C23 a C26): hora de gerar mais no Flow. A ótica tem fotos para cerca de 2 semanas.
+
+## Ids no Postiz (agendado em 27/12)
+| Perfil | Dia | Peça | Id |
+|---|---|---|---|
+| Ótica | 28/12 07h30 | C19 | cmy5ul9qx0000lt8frbbnz1zy |
+| Ótica | 31/12 07h30 | L10 | cmy5ul9sj0001lt8fdaqq58ou |
+| Ótica | 02/01 07h30 | L11 | cmy5ul9uh0002lt8fdtaox89f |
+| Ótica | 28/12 19h | Story | cmy5ul9wp0003lt8f1j0c0l6m |
+| Ótica | 30/12 19h | Story | cmy5ul9y90004lt8ftdl81345 |
+| Ótica | 01/01 19h | Story | cmy5ula130005lt8fry5w69m0 |
+| Ótica | 03/01 19h | Story | cmy5ula3p0006lt8f84v95pwf |
+| Consultório | 30/12 07h30 | C18 | cmy5ulaay0007lt8fqtuqsb8d |
+| Consultório | 01/01 07h30 | L12 | cmy5ulacd0008lt8f5iq8b655 |
+| Consultório | 31/12 19h | Story | cmy5ulafi0009lt8foqubbun6 |
+| Consultório | 02/01 19h | Story | cmy5ulahu000alt8fjjdci4r4 |
