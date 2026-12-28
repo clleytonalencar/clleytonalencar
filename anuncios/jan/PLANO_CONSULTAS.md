@@ -43,27 +43,31 @@ Feed às 07h30. Stories às 08h, 19h ou, no dia da consulta, 07h (Ibotirama).
 - Sem preço e sem promoção. Anúncio pago: ver abaixo.
 - Modelo: `ferramentas/criativos/consulta_flow.html` + `shotconsultaflow.js`.
 
-## Anúncio pago da consulta de 09/01 (montado, NÃO publicado)
+## Anúncio pago da consulta de 09/01 (montado, SEM anúncio no ar)
 
 Orçamento aprovado: R$ 15 por dia, R$ 135 no total, de 31/12 às 06h até o fim de 08/01.
 
-**Bloqueio (24/12):** a Meta recusou a publicação com "Advertiser is missing" (erro 3858634) nos 4 anúncios de remarketing.
-A conta de anúncios não tem anunciante verificado. Só quem tem acesso à conta pode verificar, em
-Meta Business Suite > Autorizações e verificações. A análise leva até 2 dias úteis.
-Nada foi publicado e nada foi gasto.
+**28/12:** a pedido do usuário, a campanha travada (120251490592270621) foi removida e a campanha de 22/12,
+a de menor custo por conversa (13 conversas a R$ 10,38), foi duplicada com as artes de 09/01.
+A cópia mantém públicos, raio de 25 km, horários e mínimo de R$ 60 para público novo.
+A fase de aprendizado da Meta recomeça em toda cópia com arte nova.
 
 | Item | ID | Situação |
 |---|---|---|
-| Campanha consulta_09jan | 120251490592270621 | rascunho, sem erro |
-| Conjunto Novos públicos (mínimo R$ 60) | 120251490592860621 | rascunho, 4 anúncios sem erro |
-| Conjunto Remarketing | 120251490592930621 | rascunho, 4 anúncios bloqueados |
+| Campanha consulta_09jan (cópia da 22dez) | 120251515606960621 | criada ao vivo, vazia, sem gasto |
+| Conjunto Novos públicos | 120251515607040621 | rascunho, 4 anúncios, recusado ao publicar |
+| Conjunto Remarketing | 120251515607050621 | rascunho, 4 anúncios, recusado ao publicar |
 
 Artes nos dois conjuntos: Agenda aberta, Celular, Passou dos 40, Volta às aulas.
 
-Depois da verificação: definir `regional_regulation_identities` (anunciante e pagador) nos conjuntos,
-conferir o rascunho sem erros e publicar a campanha. Conferir isso também na rotina de domingo, 27/12.
+**Bloqueio:** a Meta recusou os dois conjuntos com "Advertiser is missing" (erro 3858634). A conferência do
+rascunho não mostra esse erro; ele só aparece ao publicar, no campo `publish_error`.
+A conta precisa de anunciante verificado, em Meta Business Suite > Autorizações e verificações
+(até 2 dias úteis). Só quem tem acesso à conta pode fazer. Nada foi gasto.
 
-**Decisão do usuário (24/12):** se a verificação não sair até 30/12, publicar só o conjunto Novos públicos,
-com os mesmos R$ 135. Conferência agendada para 30/12 às 12h. O remarketing entra se a conta for verificada.
+O plano de 24/12, publicar só o público novo, deixou de servir: esse conjunto também foi recusado.
+
+Depois da verificação: definir `regional_regulation_identities` (anunciante e pagador) nos dois conjuntos
+e publicar. Conferência agendada para 30/12 às 12h.
 
 A consulta de 27/01 não tem anúncio pago aprovado.
