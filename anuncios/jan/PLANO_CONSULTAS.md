@@ -70,4 +70,8 @@ O plano de 24/12, publicar só o público novo, deixou de servir: esse conjunto 
 Depois da verificação: definir `regional_regulation_identities` (anunciante e pagador) nos dois conjuntos
 e publicar. Conferência agendada para 30/12 às 12h.
 
+**01/01:** a conferência de 30/12 só rodou em 01/01, e o conector Meta Ads estava desconectado. Situação na Meta
+não conferida desde 28/12. O início de 31/12 passou. Ao publicar, manter R$ 15 por dia e o fim em 08/01,
+reduzindo o total de R$ 135 conforme os dias que restarem (e o mínimo de R$ 60 do público novo, se preciso).
+
 A consulta de 27/01 não tem anúncio pago aprovado.
