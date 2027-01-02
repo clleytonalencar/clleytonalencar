@@ -43,35 +43,24 @@ Feed às 07h30. Stories às 08h, 19h ou, no dia da consulta, 07h (Ibotirama).
 - Sem preço e sem promoção. Anúncio pago: ver abaixo.
 - Modelo: `ferramentas/criativos/consulta_flow.html` + `shotconsultaflow.js`.
 
-## Anúncio pago da consulta de 09/01 (montado, SEM anúncio no ar)
+## Anúncio pago da consulta de 09/01 (NO AR desde 31/12)
 
 Orçamento aprovado: R$ 15 por dia, R$ 135 no total, de 31/12 às 06h até o fim de 08/01.
 
-**28/12:** a pedido do usuário, a campanha travada (120251490592270621) foi removida e a campanha de 22/12,
-a de menor custo por conversa (13 conversas a R$ 10,38), foi duplicada com as artes de 09/01.
-A cópia mantém públicos, raio de 25 km, horários e mínimo de R$ 60 para público novo.
-A fase de aprendizado da Meta recomeça em toda cópia com arte nova.
+Cópia da campanha de 22/12, a de menor custo por conversa (13 conversas a R$ 10,38), com as artes de 09/01.
+Mantém públicos, raio de 25 km, horários e mínimo de R$ 60 para público novo.
 
-| Item | ID | Situação |
+| Item | ID | Situação (histórico da Meta, lido em 02/01) |
 |---|---|---|
-| Campanha consulta_09jan (cópia da 22dez) | 120251515606960621 | criada ao vivo, vazia, sem gasto |
-| Conjunto Novos públicos | 120251515607040621 | rascunho, 4 anúncios, recusado ao publicar |
-| Conjunto Remarketing | 120251515607050621 | rascunho, 4 anúncios, recusado ao publicar |
+| Campanha consulta_09jan (cópia da 22dez) | 120251515606960621 | no ar, total de R$ 135 |
+| Conjunto Novos públicos | 120251515607040621 | ativo; entregaram: Celular (31/12), Agenda aberta (01/01), Passou dos 40 (02/01) |
+| Conjunto Remarketing | 120251515607050621 | ativo; entregaram: Celular e Volta às aulas (31/12) |
 
-Artes nos dois conjuntos: Agenda aberta, Celular, Passou dos 40, Volta às aulas.
-
-**Bloqueio:** a Meta recusou os dois conjuntos com "Advertiser is missing" (erro 3858634). A conferência do
-rascunho não mostra esse erro; ele só aparece ao publicar, no campo `publish_error`.
-A conta precisa de anunciante verificado, em Meta Business Suite > Autorizações e verificações
-(até 2 dias úteis). Só quem tem acesso à conta pode fazer. Nada foi gasto.
-
-O plano de 24/12, publicar só o público novo, deixou de servir: esse conjunto também foi recusado.
-
-Depois da verificação: definir `regional_regulation_identities` (anunciante e pagador) nos dois conjuntos
-e publicar. Conferência agendada para 30/12 às 12h.
-
-**01/01:** a conferência de 30/12 só rodou em 01/01, e o conector Meta Ads estava desconectado. Situação na Meta
-não conferida desde 28/12. O início de 31/12 passou. Ao publicar, manter R$ 15 por dia e o fim em 08/01,
-reduzindo o total de R$ 135 conforme os dias que restarem (e o mínimo de R$ 60 do público novo, se preciso).
+- 28/12, madrugada: publicação recusada pela API com "Advertiser is missing" (erro 3858634).
+- 28/12, 16h56: os dois conjuntos foram publicados pelo Gerenciador de Anúncios e os 8 anúncios aprovados até 16h59.
+- 31/12, 06h45: primeira entrega. As anotações de 01/01 que diziam "sem anúncio no ar" estavam erradas.
+- **Não publicar de novo, nem reduzir o total:** a campanha começou no dia previsto.
+- Falta ler: gasto, conversas e a data final ao vivo (`ads_get_ad_entities` recusada por versão antiga da ferramenta).
+  No rascunho de 28/12 o fim era 09/01 às 00h.
 
 A consulta de 27/01 não tem anúncio pago aprovado.
