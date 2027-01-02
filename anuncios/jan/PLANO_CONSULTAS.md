@@ -60,7 +60,21 @@ Mantém públicos, raio de 25 km, horários e mínimo de R$ 60 para público nov
 - 28/12, 16h56: os dois conjuntos foram publicados pelo Gerenciador de Anúncios e os 8 anúncios aprovados até 16h59.
 - 31/12, 06h45: primeira entrega. As anotações de 01/01 que diziam "sem anúncio no ar" estavam erradas.
 - **Não publicar de novo, nem reduzir o total:** a campanha começou no dia previsto.
-- Falta ler: gasto, conversas e a data final ao vivo (`ads_get_ad_entities` recusada por versão antiga da ferramenta).
-  No rascunho de 28/12 o fim era 09/01 às 00h.
+- Datas ao vivo confirmadas: início 31/12 às 06h, fim 09/01 às 00h. Orçamento total de R$ 135.
+
+**Leitura de 02/01 às 12h46:** R$ 31,05 gastos, 6 conversas iniciadas, R$ 5,18 por conversa, 2.940 pessoas alcançadas.
+
+| Dia | Gasto | Conversas |
+|---|---|---|
+| 31/12 | R$ 15,62 | 1 |
+| 01/01 | R$ 13,42 | 4 |
+| 02/01 (até 12h46) | R$ 2,01 | 1 |
+
+| Grupo | Gasto | Conversas | Custo por conversa |
+|---|---|---|---|
+| Novos públicos | R$ 13,74 | 3 | R$ 4,58 |
+| Remarketing | R$ 17,31 | 3 | R$ 5,77 |
+
+A arte Celular recebeu R$ 28,16 e trouxe as 6 conversas. A Meta não devolveu o gasto mínimo do público novo nesta leitura.
 
 A consulta de 27/01 não tem anúncio pago aprovado.
