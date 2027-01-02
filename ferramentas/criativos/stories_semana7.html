@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Stories da semana — padrão Ótica Beira Rio</title>
+<style>
+  @font-face { font-family: Anton; src: url(fonts/anton-latin-400-normal.woff2); }
+  @font-face { font-family: Mont; font-weight: 600; src: url(fonts/montserrat-latin-600-normal.woff2); }
+  @font-face { font-family: Mont; font-weight: 700; src: url(fonts/montserrat-latin-700-normal.woff2); }
+  @font-face { font-family: Mont; font-weight: 800; src: url(fonts/montserrat-latin-800-normal.woff2); }
+  @font-face { font-family: Mont; font-weight: 900; src: url(fonts/montserrat-latin-900-normal.woff2); }
+  @font-face { font-family: Mont; font-weight: 800; font-style: italic; src: url(fonts/montserrat-latin-800-italic.woff2); }
+  :root { --b1: #1450C8; --b2: #0B2E7A; --b3: #071d52; --y: #F5C518; --w: #fff; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: Mont, sans-serif; color: var(--w); background: #000; }
+  /* 1080x1920; keep text out of the top 250px and bottom 260px (Instagram UI) */
+  .s { position: relative; width: 1080px; height: 1920px; overflow: hidden; margin-bottom: 20px;
+    background: linear-gradient(160deg, var(--b1) 0%, var(--b2) 55%, var(--b3) 100%); }
+  .abs { position: absolute; z-index: 3; }
+  .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+  .shade { position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(0deg, rgba(7,29,82,.98) 0%, rgba(11,46,122,.9) 38%, rgba(11,46,122,.25) 62%, rgba(11,46,122,0) 75%),
+                linear-gradient(180deg, rgba(7,29,82,.55) 0%, rgba(7,29,82,0) 16%); }
+  .curve { position: absolute; z-index: 1; left: -1230px; top: -300px; width: 1300px; height: 2500px; border-radius: 50%; border-right: 26px solid rgba(255,255,255,.95); }
+  .curve2 { position: absolute; z-index: 1; left: -1268px; top: -300px; width: 1300px; height: 2500px; border-radius: 50%; border-right: 10px solid var(--y); }
+  .L { left: 140px; right: 80px; }
+  .Lp { left: 80px; right: 80px; }
+  .sub { font-size: 28px; font-weight: 800; letter-spacing: 8px; text-transform: uppercase; }
+  .big { font-family: Anton, sans-serif; text-transform: uppercase; line-height: 1.06; letter-spacing: 1.5px; }
+  .y { color: var(--y); }
+  .body { font-size: 44px; font-weight: 600; line-height: 1.5; letter-spacing: .2px; }
+  .body b { color: var(--y); font-weight: 800; }
+  .pill { display: inline-block; background: var(--y); color: var(--b2); font-weight: 900; font-size: 36px; padding: 20px 38px; border-radius: 999px; }
+  .chip { display: inline-block; background: var(--w); color: var(--b2); font-weight: 900; font-size: 34px; padding: 14px 30px; border-radius: 16px; letter-spacing: 2px; }
+  .foot { left: 0; right: 0; bottom: 250px; display: flex; align-items: flex-end; justify-content: space-between; padding: 0 80px; }
+  .wa { display: flex; align-items: center; gap: 14px; font-size: 38px; font-weight: 900; }
+  .wa svg { width: 52px; height: 52px; }
+  .logo { text-align: center; }
+  .logo img { width: 260px; display: block; }
+  .logo small { display: block; font-size: 15px; font-weight: 800; letter-spacing: 4px; margin-top: 2px; }
+  .opts { display: grid; gap: 26px; }
+  .opts div { background: var(--w); color: var(--b2); border-radius: 26px; padding: 22px 36px; font-size: 46px; font-weight: 900; display: flex; gap: 22px; align-items: center; }
+  .opts div span { flex: none; width: 70px; height: 70px; border-radius: 50%; background: var(--y); display: flex; align-items: center; justify-content: center; font-size: 40px; }
+  .check { display: grid; gap: 24px; }
+  .check div { display: flex; gap: 24px; align-items: center; background: rgba(255,255,255,.12); border-radius: 24px; padding: 26px 30px; font-size: 44px; font-weight: 800; }
+  .check div span { flex: none; width: 66px; height: 66px; border-radius: 50%; background: var(--y); color: var(--b2); display: flex; align-items: center; justify-content: center; font-size: 40px; }
+  .check div.g { background: #25d366; }
+  .post { left: 220px; width: 640px; height: 800px; border-radius: 34px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.55); border: 8px solid var(--w); }
+  .post img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .grid { left: 80px; right: 80px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .grid img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 18px; border: 5px solid var(--w); display: block; }
+  .tag { font-family: Anton; font-size: 90px; padding: 8px 36px 14px; border-radius: 20px; display: inline-block; }
+  .tag.m { background: var(--w); color: var(--b2); }
+  .tag.v { background: var(--y); color: var(--b2); }
+  .icon { font-size: 190px; line-height: 1; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const WA = '<svg viewBox="0 0 24 24"><path fill="#25d366" d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.3A10 10 0 1 0 12 2z"/><path fill="#fff" d="M16.5 14.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3z"/></svg>';
+let CONS = false;
+const footF = () => `<div class="abs foot"><div class="wa">${WA}77 99915-7649</div><div class="logo">${CONS ? '<img src="logo_consultorio.png" style="width:200px">' : '<img src="logo_transp.png"><small>CUIDANDO DA SUA VISÃO!</small>'}</div></div>`;
+const curve = '<div class="curve"></div><div class="curve2"></div>';
+// story with a photo: photo pushed up, text block at the bottom over the blue shade
+const side = (img, sub, lines, body, pill) => `<div class="s"><img class="photo" src="${img}" style="top:-300px">
+  <div class="shade" style="background:linear-gradient(0deg, rgba(7,29,82,1) 0%, rgba(7,29,82,1) 24%, rgba(11,46,122,.9) 40%, rgba(11,46,122,.2) 56%, rgba(11,46,122,0) 66%), linear-gradient(180deg, rgba(7,29,82,.5) 0%, rgba(7,29,82,0) 14%)"></div>
+  <div class="abs Lp" style="bottom:480px">
+    <div class="sub" style="margin-bottom:30px">${sub}</div>
+    <div class="big" style="font-size:116px">${lines}</div>
+    <div class="body" style="margin-top:40px;font-size:42px">${body}</div>
+    <div style="margin-top:44px"><span class="pill">${pill}</span></div>
+  </div>${footF()}</div>`;
+const S = [];
+CONS = false;
+S.push(side('flow/O09-S.jpg', 'NOVO POST NO FEED', 'LENTES: QUAL<br>A <span class="y">DIFERENÇA?</span>', 'Antirreflexo, luz azul, fotossensível e multifocal: <b>veja no feed</b>.', 'VEJA NO FEED 👆'));
+S.push(side('flow/O04-S.jpg', 'ÓCULOS TORTO OU APERTANDO?', 'AJUSTE AQUI<br>NA <span class="y">ÓTICA</span>', 'Passe na loja para <b>ajustar e limpar</b> o seu óculos.', 'AV. EX-COMBATENTES, 545 📍'));
+S.push(side('flow/O12-S.jpg', 'SOL NA ESTRADA', 'ÓCULOS DE SOL<br>PARA <span class="y">PILOTAR</span>', 'Lente com <b>proteção UV</b> e armação firme no rosto.', 'CHAME NO WHATSAPP 📲'));
+S.push(side('flow/O07-S.jpg', 'LENTE MULTIFOCAL', 'LONGE E PERTO<br><span class="y">NA MESMA LENTE</span>', 'Sem ficar tirando o óculos para ler. <b>Traga a sua receita</b>.', 'AV. EX-COMBATENTES, 545 📍'));
+CONS = true;
+S.push(side('flow/C05-S.jpg', 'DICA DE SAÚDE DOS OLHOS', 'COLÍRIO SÓ<br>COM <span class="y">ORIENTAÇÃO</span>', 'Colírio por conta própria pode <b>esconder ou piorar</b> o problema.', 'AGENDE PELO WHATSAPP 📲'));
+S.push(side('flow/C12-S.jpg', 'SOL E REFLEXO DO RIO', 'PROTEJA OS<br>OLHOS <span class="y">DO SOL</span>', 'Pele crescendo sobre o olho? Pode ser <b>pterígio</b>. Procure o oftalmologista.', 'AGENDE PELO WHATSAPP 📲'));
+document.getElementById('root').innerHTML = S.join('');
+</script>
+</body>
+</html>
